@@ -1,0 +1,1228 @@
+{
+  "experiment": "devices",
+  "data": "test",
+  "n": 521,
+  "systems": {
+    "adapter": {
+      "description": "LLaMA 3 8B 4-bit + LoRA adapter (ours)",
+      "n": 521,
+      "drs": {
+        "mean": 0.4335,
+        "ci95": [
+          0.3803,
+          0.4846
+        ],
+        "n": 521
+      },
+      "drs_lenient": {
+        "mean": 0.4335,
+        "ci95": [
+          0.3803,
+          0.4846
+        ],
+        "n": 521
+      },
+      "precision": {
+        "mean": 0.7167,
+        "ci95": [
+          0.6901,
+          0.7423
+        ],
+        "n": 521
+      },
+      "recall": {
+        "mean": 0.6676,
+        "ci95": [
+          0.6414,
+          0.6937
+        ],
+        "n": 521
+      },
+      "f1": {
+        "mean": 0.6538,
+        "ci95": [
+          0.6304,
+          0.677
+        ],
+        "n": 521
+      },
+      "micro": {
+        "precision": 0.6746,
+        "recall": 0.616,
+        "f1": 0.644
+      },
+      "exact": {
+        "rate": 0.1939,
+        "ci95": [
+          0.1622,
+          0.23
+        ],
+        "k": 101,
+        "n": 521
+      },
+      "set_found": {
+        "rate": 1.0,
+        "ci95": [
+          0.9927,
+          1.0
+        ],
+        "k": 521,
+        "n": 521
+      },
+      "invalid_label_rate": 0.0,
+      "devices_per_answer": {
+        "predicted": 2.9846,
+        "labelled": 3.2687
+      },
+      "latency_s": {
+        "n": 521,
+        "mean": 0.7029,
+        "sd": 0.2734,
+        "median": 0.718,
+        "p95": 1.0818,
+        "min": 0.341,
+        "max": 4.0619
+      },
+      "by_category": {
+        "explicit/large": {
+          "drs": {
+            "mean": 0.4269,
+            "ci95": [
+              0.1952,
+              0.6714
+            ],
+            "n": 14
+          },
+          "f1": 0.5263,
+          "exact": 0.0
+        },
+        "explicit/single": {
+          "drs": {
+            "mean": 0.633,
+            "ci95": [
+              0.4193,
+              0.8281
+            ],
+            "n": 41
+          },
+          "f1": 0.8435,
+          "exact": 0.7561
+        },
+        "explicit/small": {
+          "drs": {
+            "mean": 0.6009,
+            "ci95": [
+              0.4474,
+              0.7456
+            ],
+            "n": 38
+          },
+          "f1": 0.7154,
+          "exact": 0.2632
+        },
+        "implicit/large": {
+          "drs": {
+            "mean": 0.5796,
+            "ci95": [
+              0.516,
+              0.6387
+            ],
+            "n": 219
+          },
+          "f1": 0.6522,
+          "exact": 0.0457
+        },
+        "implicit/single": {
+          "drs": {
+            "mean": 0.0742,
+            "ci95": [
+              -0.1188,
+              0.2634
+            ],
+            "n": 71
+          },
+          "f1": 0.5942,
+          "exact": 0.4085
+        },
+        "implicit/small": {
+          "drs": {
+            "mean": 0.2817,
+            "ci95": [
+              0.1865,
+              0.3748
+            ],
+            "n": 138
+          },
+          "f1": 0.6267,
+          "exact": 0.1522
+        },
+        "size=large": {
+          "drs": {
+            "mean": 0.5704,
+            "ci95": [
+              0.509,
+              0.6289
+            ],
+            "n": 233
+          },
+          "f1": 0.6446,
+          "exact": 0.0429
+        },
+        "size=single": {
+          "drs": {
+            "mean": 0.2787,
+            "ci95": [
+              0.1241,
+              0.4287
+            ],
+            "n": 112
+          },
+          "f1": 0.6854,
+          "exact": 0.5357
+        },
+        "size=small": {
+          "drs": {
+            "mean": 0.3506,
+            "ci95": [
+              0.2662,
+              0.4333
+            ],
+            "n": 176
+          },
+          "f1": 0.6459,
+          "exact": 0.1761
+        },
+        "style=explicit": {
+          "drs": {
+            "mean": 0.5888,
+            "ci95": [
+              0.4711,
+              0.7002
+            ],
+            "n": 93
+          },
+          "f1": 0.7434,
+          "exact": 0.4409
+        },
+        "style=implicit": {
+          "drs": {
+            "mean": 0.3997,
+            "ci95": [
+              0.3412,
+              0.456
+            ],
+            "n": 428
+          },
+          "f1": 0.6344,
+          "exact": 0.1402
+        }
+      }
+    },
+    "base": {
+      "description": "LLaMA 3 8B 4-bit, no adapter, zero-shot",
+      "n": 521,
+      "drs": {
+        "mean": -0.1975,
+        "ci95": [
+          -0.2488,
+          -0.1454
+        ],
+        "n": 521
+      },
+      "drs_lenient": {
+        "mean": -0.1928,
+        "ci95": [
+          -0.2446,
+          -0.1411
+        ],
+        "n": 521
+      },
+      "precision": {
+        "mean": 0.4013,
+        "ci95": [
+          0.3756,
+          0.4273
+        ],
+        "n": 521
+      },
+      "recall": {
+        "mean": 0.5353,
+        "ci95": [
+          0.5058,
+          0.5647
+        ],
+        "n": 521
+      },
+      "f1": {
+        "mean": 0.4275,
+        "ci95": [
+          0.4033,
+          0.4521
+        ],
+        "n": 521
+      },
+      "micro": {
+        "precision": 0.3116,
+        "recall": 0.4457,
+        "f1": 0.3668
+      },
+      "exact": {
+        "rate": 0.1017,
+        "ci95": [
+          0.0786,
+          0.1307
+        ],
+        "k": 53,
+        "n": 521
+      },
+      "set_found": {
+        "rate": 1.0,
+        "ci95": [
+          0.9927,
+          1.0
+        ],
+        "k": 521,
+        "n": 521
+      },
+      "invalid_label_rate": 0.0103,
+      "devices_per_answer": {
+        "predicted": 4.6756,
+        "labelled": 3.2687
+      },
+      "latency_s": {
+        "n": 521,
+        "mean": 1.0137,
+        "sd": 0.464,
+        "median": 1.0086,
+        "p95": 1.7437,
+        "min": 0.3443,
+        "max": 4.7055
+      },
+      "by_category": {
+        "explicit/large": {
+          "drs": {
+            "mean": 0.1605,
+            "ci95": [
+              -0.1633,
+              0.4786
+            ],
+            "n": 14
+          },
+          "f1": 0.5515,
+          "exact": 0.0714
+        },
+        "explicit/single": {
+          "drs": {
+            "mean": 0.4679,
+            "ci95": [
+              0.2351,
+              0.685
+            ],
+            "n": 41
+          },
+          "f1": 0.7766,
+          "exact": 0.6341
+        },
+        "explicit/small": {
+          "drs": {
+            "mean": 0.2832,
+            "ci95": [
+              0.0589,
+              0.5
+            ],
+            "n": 38
+          },
+          "f1": 0.6489,
+          "exact": 0.3421
+        },
+        "implicit/large": {
+          "drs": {
+            "mean": -0.3205,
+            "ci95": [
+              -0.3806,
+              -0.2588
+            ],
+            "n": 219
+          },
+          "f1": 0.3388,
+          "exact": 0.0091
+        },
+        "implicit/single": {
+          "drs": {
+            "mean": -0.4232,
+            "ci95": [
+              -0.539,
+              -0.2974
+            ],
+            "n": 71
+          },
+          "f1": 0.3912,
+          "exact": 0.0704
+        },
+        "implicit/small": {
+          "drs": {
+            "mean": -0.2526,
+            "ci95": [
+              -0.3447,
+              -0.1585
+            ],
+            "n": 138
+          },
+          "f1": 0.4098,
+          "exact": 0.0435
+        },
+        "size=large": {
+          "drs": {
+            "mean": -0.2916,
+            "ci95": [
+              -0.3529,
+              -0.2292
+            ],
+            "n": 233
+          },
+          "f1": 0.3516,
+          "exact": 0.0129
+        },
+        "size=single": {
+          "drs": {
+            "mean": -0.097,
+            "ci95": [
+              -0.2306,
+              0.0463
+            ],
+            "n": 112
+          },
+          "f1": 0.5323,
+          "exact": 0.2768
+        },
+        "size=small": {
+          "drs": {
+            "mean": -0.1369,
+            "ci95": [
+              -0.2299,
+              -0.0435
+            ],
+            "n": 176
+          },
+          "f1": 0.4615,
+          "exact": 0.108
+        },
+        "style=explicit": {
+          "drs": {
+            "mean": 0.3462,
+            "ci95": [
+              0.1997,
+              0.4869
+            ],
+            "n": 93
+          },
+          "f1": 0.6905,
+          "exact": 0.4301
+        },
+        "style=implicit": {
+          "drs": {
+            "mean": -0.3156,
+            "ci95": [
+              -0.362,
+              -0.2666
+            ],
+            "n": 428
+          },
+          "f1": 0.3704,
+          "exact": 0.0304
+        }
+      }
+    },
+    "fewshot": {
+      "description": "LLaMA 3 8B 4-bit, no adapter, 5 examples in the prompt",
+      "n": 521,
+      "drs": {
+        "mean": -0.1038,
+        "ci95": [
+          -0.1571,
+          -0.0491
+        ],
+        "n": 521
+      },
+      "drs_lenient": {
+        "mean": -0.096,
+        "ci95": [
+          -0.15,
+          -0.0414
+        ],
+        "n": 521
+      },
+      "precision": {
+        "mean": 0.4481,
+        "ci95": [
+          0.4215,
+          0.4755
+        ],
+        "n": 521
+      },
+      "recall": {
+        "mean": 0.5376,
+        "ci95": [
+          0.5078,
+          0.5673
+        ],
+        "n": 521
+      },
+      "f1": {
+        "mean": 0.4573,
+        "ci95": [
+          0.4324,
+          0.4826
+        ],
+        "n": 521
+      },
+      "micro": {
+        "precision": 0.3967,
+        "recall": 0.4557,
+        "f1": 0.4242
+      },
+      "exact": {
+        "rate": 0.1017,
+        "ci95": [
+          0.0786,
+          0.1307
+        ],
+        "k": 53,
+        "n": 521
+      },
+      "set_found": {
+        "rate": 1.0,
+        "ci95": [
+          0.9927,
+          1.0
+        ],
+        "k": 521,
+        "n": 521
+      },
+      "invalid_label_rate": 0.0082,
+      "devices_per_answer": {
+        "predicted": 3.7543,
+        "labelled": 3.2687
+      },
+      "latency_s": {
+        "n": 521,
+        "mean": 0.8823,
+        "sd": 0.3593,
+        "median": 0.8859,
+        "p95": 1.3129,
+        "min": 0.3491,
+        "max": 5.6527
+      },
+      "by_category": {
+        "explicit/large": {
+          "drs": {
+            "mean": 0.3124,
+            "ci95": [
+              0.0565,
+              0.5667
+            ],
+            "n": 14
+          },
+          "f1": 0.6705,
+          "exact": 0.2143
+        },
+        "explicit/single": {
+          "drs": {
+            "mean": 0.3443,
+            "ci95": [
+              0.1012,
+              0.5809
+            ],
+            "n": 41
+          },
+          "f1": 0.7233,
+          "exact": 0.561
+        },
+        "explicit/small": {
+          "drs": {
+            "mean": 0.0185,
+            "ci95": [
+              -0.1711,
+              0.2115
+            ],
+            "n": 38
+          },
+          "f1": 0.5331,
+          "exact": 0.1053
+        },
+        "implicit/large": {
+          "drs": {
+            "mean": -0.162,
+            "ci95": [
+              -0.2261,
+              -0.0941
+            ],
+            "n": 219
+          },
+          "f1": 0.3891,
+          "exact": 0.0046
+        },
+        "implicit/single": {
+          "drs": {
+            "mean": -0.3326,
+            "ci95": [
+              -0.4854,
+              -0.1709
+            ],
+            "n": 71
+          },
+          "f1": 0.4162,
+          "exact": 0.169
+        },
+        "implicit/small": {
+          "drs": {
+            "mean": -0.1027,
+            "ci95": [
+              -0.2073,
+              0.0
+            ],
+            "n": 138
+          },
+          "f1": 0.4652,
+          "exact": 0.0725
+        },
+        "size=large": {
+          "drs": {
+            "mean": -0.1335,
+            "ci95": [
+              -0.1995,
+              -0.0675
+            ],
+            "n": 233
+          },
+          "f1": 0.406,
+          "exact": 0.0172
+        },
+        "size=single": {
+          "drs": {
+            "mean": -0.0848,
+            "ci95": [
+              -0.228,
+              0.064
+            ],
+            "n": 112
+          },
+          "f1": 0.5286,
+          "exact": 0.3125
+        },
+        "size=small": {
+          "drs": {
+            "mean": -0.0765,
+            "ci95": [
+              -0.1678,
+              0.0153
+            ],
+            "n": 176
+          },
+          "f1": 0.4798,
+          "exact": 0.0795
+        },
+        "style=explicit": {
+          "drs": {
+            "mean": 0.2064,
+            "ci95": [
+              0.0654,
+              0.3479
+            ],
+            "n": 93
+          },
+          "f1": 0.6376,
+          "exact": 0.3226
+        },
+        "style=implicit": {
+          "drs": {
+            "mean": -0.1712,
+            "ci95": [
+              -0.2247,
+              -0.1153
+            ],
+            "n": 428
+          },
+          "f1": 0.4181,
+          "exact": 0.0537
+        }
+      }
+    },
+    "cloud": {
+      "description": "Z.ai GLM-4.7-Flash, zero-shot, temperature 0.1",
+      "n": 521,
+      "drs": {
+        "mean": -0.4319,
+        "ci95": [
+          -0.4694,
+          -0.3925
+        ],
+        "n": 521
+      },
+      "drs_lenient": {
+        "mean": -0.423,
+        "ci95": [
+          -0.4605,
+          -0.3834
+        ],
+        "n": 521
+      },
+      "precision": {
+        "mean": 0.2841,
+        "ci95": [
+          0.2653,
+          0.3038
+        ],
+        "n": 521
+      },
+      "recall": {
+        "mean": 0.8051,
+        "ci95": [
+          0.7827,
+          0.8265
+        ],
+        "n": 521
+      },
+      "f1": {
+        "mean": 0.3838,
+        "ci95": [
+          0.3653,
+          0.4029
+        ],
+        "n": 521
+      },
+      "micro": {
+        "precision": 0.2039,
+        "recall": 0.7598,
+        "f1": 0.3215
+      },
+      "exact": {
+        "rate": 0.0499,
+        "ci95": [
+          0.0343,
+          0.0721
+        ],
+        "k": 26,
+        "n": 521
+      },
+      "set_found": {
+        "rate": 1.0,
+        "ci95": [
+          0.9927,
+          1.0
+        ],
+        "k": 521,
+        "n": 521
+      },
+      "invalid_label_rate": 0.0194,
+      "devices_per_answer": {
+        "predicted": 12.1823,
+        "labelled": 3.2687
+      },
+      "latency_s": {
+        "n": 521,
+        "mean": 3.3384,
+        "sd": 6.2315,
+        "median": 1.3095,
+        "p95": 15.0515,
+        "min": 0.6797,
+        "max": 44.6026
+      },
+      "by_category": {
+        "explicit/large": {
+          "drs": {
+            "mean": -0.1635,
+            "ci95": [
+              -0.3452,
+              0.0166
+            ],
+            "n": 14
+          },
+          "f1": 0.5217,
+          "exact": 0.0
+        },
+        "explicit/single": {
+          "drs": {
+            "mean": -0.0212,
+            "ci95": [
+              -0.2591,
+              0.2282
+            ],
+            "n": 41
+          },
+          "f1": 0.5593,
+          "exact": 0.3659
+        },
+        "explicit/small": {
+          "drs": {
+            "mean": -0.1624,
+            "ci95": [
+              -0.3404,
+              0.0201
+            ],
+            "n": 38
+          },
+          "f1": 0.5243,
+          "exact": 0.1316
+        },
+        "implicit/large": {
+          "drs": {
+            "mean": -0.4639,
+            "ci95": [
+              -0.4988,
+              -0.4279
+            ],
+            "n": 219
+          },
+          "f1": 0.3754,
+          "exact": 0.0
+        },
+        "implicit/single": {
+          "drs": {
+            "mean": -0.6304,
+            "ci95": [
+              -0.7319,
+              -0.5117
+            ],
+            "n": 71
+          },
+          "f1": 0.2641,
+          "exact": 0.0563
+        },
+        "implicit/small": {
+          "drs": {
+            "mean": -0.5024,
+            "ci95": [
+              -0.5586,
+              -0.4409
+            ],
+            "n": 138
+          },
+          "f1": 0.3539,
+          "exact": 0.0145
+        },
+        "size=large": {
+          "drs": {
+            "mean": -0.4459,
+            "ci95": [
+              -0.4825,
+              -0.4087
+            ],
+            "n": 233
+          },
+          "f1": 0.3842,
+          "exact": 0.0
+        },
+        "size=single": {
+          "drs": {
+            "mean": -0.4074,
+            "ci95": [
+              -0.5284,
+              -0.2777
+            ],
+            "n": 112
+          },
+          "f1": 0.3722,
+          "exact": 0.1696
+        },
+        "size=small": {
+          "drs": {
+            "mean": -0.429,
+            "ci95": [
+              -0.4908,
+              -0.3626
+            ],
+            "n": 176
+          },
+          "f1": 0.3907,
+          "exact": 0.0398
+        },
+        "style=explicit": {
+          "drs": {
+            "mean": -0.1003,
+            "ci95": [
+              -0.2313,
+              0.0384
+            ],
+            "n": 93
+          },
+          "f1": 0.5394,
+          "exact": 0.2151
+        },
+        "style=implicit": {
+          "drs": {
+            "mean": -0.5039,
+            "ci95": [
+              -0.5355,
+              -0.4712
+            ],
+            "n": 428
+          },
+          "f1": 0.35,
+          "exact": 0.014
+        }
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-25T22:07:27",
+    "homellama": "0.8.3",
+    "mlx_lm": "0.32.2",
+    "mlx": "0.33.0",
+    "python": "3.13.3",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "chip": "Apple M4",
+    "seed": 2026,
+    "model": "mlx-community/Meta-Llama-3-8B-Instruct-4bit",
+    "adapter": "adapters/0001000_adapters.safetensors",
+    "load_s": 3.8,
+    "warmup_s": 21.0
+  },
+  "cloud_requests": {
+    "cloud": {
+      "requests": 548,
+      "waits": 287,
+      "waited_s": 5075.0,
+      "pace_s": 1.2,
+      "stopped": null
+    }
+  },
+  "comparisons": {
+    "reference": "adapter",
+    "vs": {
+      "base": {
+        "drs_diff": {
+          "diff": 0.6309,
+          "low": 0.5757,
+          "high": 0.6855,
+          "p": 0.0001
+        },
+        "drs_wilcoxon": {
+          "n": 398,
+          "W": 76077.0,
+          "z": 15.8494,
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "f1_diff": {
+          "diff": 0.2263,
+          "low": 0.2001,
+          "high": 0.2516,
+          "p": 0.0001
+        },
+        "exact_mcnemar": {
+          "a_only": 58,
+          "b_only": 10,
+          "p": 0.0,
+          "p_holm": 0.0
+        }
+      },
+      "fewshot": {
+        "drs_diff": {
+          "diff": 0.5372,
+          "low": 0.4785,
+          "high": 0.596,
+          "p": 0.0001
+        },
+        "drs_wilcoxon": {
+          "n": 401,
+          "W": 73073.5,
+          "z": 14.1218,
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "f1_diff": {
+          "diff": 0.1965,
+          "low": 0.1672,
+          "high": 0.2258,
+          "p": 0.0001
+        },
+        "exact_mcnemar": {
+          "a_only": 61,
+          "b_only": 13,
+          "p": 0.0,
+          "p_holm": 0.0
+        }
+      },
+      "cloud": {
+        "drs_diff": {
+          "diff": 0.8653,
+          "low": 0.81,
+          "high": 0.9193,
+          "p": 0.0001
+        },
+        "drs_wilcoxon": {
+          "n": 483,
+          "W": 113530.0,
+          "z": 17.95,
+          "p": 0.0,
+          "p_holm": 0.0
+        },
+        "f1_diff": {
+          "diff": 0.27,
+          "low": 0.2447,
+          "high": 0.2955,
+          "p": 0.0001
+        },
+        "exact_mcnemar": {
+          "a_only": 81,
+          "b_only": 6,
+          "p": 0.0,
+          "p_holm": 0.0
+        }
+      }
+    }
+  },
+  "per_device": [
+    {
+      "device": "smart light",
+      "support": 267,
+      "tp": 245,
+      "fp": 55,
+      "fn": 22,
+      "precision": 0.8167,
+      "recall": 0.9176,
+      "f1": 0.8642
+    },
+    {
+      "device": "smart climate control",
+      "support": 226,
+      "tp": 157,
+      "fp": 38,
+      "fn": 69,
+      "precision": 0.8051,
+      "recall": 0.6947,
+      "f1": 0.7458
+    },
+    {
+      "device": "smart curtain",
+      "support": 191,
+      "tp": 100,
+      "fp": 18,
+      "fn": 91,
+      "precision": 0.8475,
+      "recall": 0.5236,
+      "f1": 0.6472
+    },
+    {
+      "device": "smart speaker",
+      "support": 177,
+      "tp": 164,
+      "fp": 96,
+      "fn": 13,
+      "precision": 0.6308,
+      "recall": 0.9266,
+      "f1": 0.7506
+    },
+    {
+      "device": "smart blinds",
+      "support": 131,
+      "tp": 69,
+      "fp": 48,
+      "fn": 62,
+      "precision": 0.5897,
+      "recall": 0.5267,
+      "f1": 0.5565
+    },
+    {
+      "device": "smart air purifier",
+      "support": 72,
+      "tp": 57,
+      "fp": 13,
+      "fn": 15,
+      "precision": 0.8143,
+      "recall": 0.7917,
+      "f1": 0.8028
+    },
+    {
+      "device": "smart sound system",
+      "support": 67,
+      "tp": 26,
+      "fp": 34,
+      "fn": 41,
+      "precision": 0.4333,
+      "recall": 0.3881,
+      "f1": 0.4094
+    },
+    {
+      "device": "smart lighting system",
+      "support": 61,
+      "tp": 23,
+      "fp": 47,
+      "fn": 38,
+      "precision": 0.3286,
+      "recall": 0.377,
+      "f1": 0.3511
+    },
+    {
+      "device": "smart fan",
+      "support": 59,
+      "tp": 8,
+      "fp": 2,
+      "fn": 51,
+      "precision": 0.8,
+      "recall": 0.1356,
+      "f1": 0.2319
+    },
+    {
+      "device": "smart window",
+      "support": 31,
+      "tp": 16,
+      "fp": 40,
+      "fn": 15,
+      "precision": 0.2857,
+      "recall": 0.5161,
+      "f1": 0.3678
+    },
+    {
+      "device": "smart diffuser",
+      "support": 28,
+      "tp": 10,
+      "fp": 1,
+      "fn": 18,
+      "precision": 0.9091,
+      "recall": 0.3571,
+      "f1": 0.5128
+    },
+    {
+      "device": "smart vacuum",
+      "support": 26,
+      "tp": 19,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.7308,
+      "f1": 0.8444
+    },
+    {
+      "device": "smart coffee maker",
+      "support": 22,
+      "tp": 10,
+      "fp": 4,
+      "fn": 12,
+      "precision": 0.7143,
+      "recall": 0.4545,
+      "f1": 0.5556
+    },
+    {
+      "device": "smart display",
+      "support": 21,
+      "tp": 0,
+      "fp": 0,
+      "fn": 21,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "device": "smart bulb",
+      "support": 19,
+      "tp": 1,
+      "fp": 3,
+      "fn": 18,
+      "precision": 0.25,
+      "recall": 0.0526,
+      "f1": 0.087
+    },
+    {
+      "device": "smart refrigerator",
+      "support": 19,
+      "tp": 15,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.9375,
+      "recall": 0.7895,
+      "f1": 0.8571
+    },
+    {
+      "device": "smart irrigation controller",
+      "support": 17,
+      "tp": 6,
+      "fp": 1,
+      "fn": 11,
+      "precision": 0.8571,
+      "recall": 0.3529,
+      "f1": 0.5
+    },
+    {
+      "device": "smart oven",
+      "support": 16,
+      "tp": 8,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    {
+      "device": "smart thermostat",
+      "support": 16,
+      "tp": 11,
+      "fp": 18,
+      "fn": 5,
+      "precision": 0.3793,
+      "recall": 0.6875,
+      "f1": 0.4889
+    },
+    {
+      "device": "smart doorbell",
+      "support": 15,
+      "tp": 4,
+      "fp": 9,
+      "fn": 11,
+      "precision": 0.3077,
+      "recall": 0.2667,
+      "f1": 0.2857
+    },
+    {
+      "device": "smart heater",
+      "support": 15,
+      "tp": 4,
+      "fp": 3,
+      "fn": 11,
+      "precision": 0.5714,
+      "recall": 0.2667,
+      "f1": 0.3636
+    },
+    {
+      "device": "smart pantry",
+      "support": 15,
+      "tp": 9,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.9,
+      "recall": 0.6,
+      "f1": 0.72
+    },
+    {
+      "device": "smart tv",
+      "support": 13,
+      "tp": 7,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.5385,
+      "f1": 0.7
+    },
+    {
+      "device": "smart bed",
+      "support": 11,
+      "tp": 5,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.8333,
+      "recall": 0.4545,
+      "f1": 0.5882
+    },
+    {
+      "device": "smart garden",
+      "support": 11,
+      "tp": 8,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.8889,
+      "recall": 0.7273,
+      "f1": 0.8
+    }
+  ]
+}

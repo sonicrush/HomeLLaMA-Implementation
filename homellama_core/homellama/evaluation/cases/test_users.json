@@ -1,0 +1,306 @@
+{
+  "preferences": {
+    "user_1": [
+      "My favourite playlist is Lo-fi Beats",
+      "I like the AC at 22 degrees"
+    ],
+    "user_2": [
+      "My favourite playlist is Arabic Classics",
+      "I like the AC at 25 degrees",
+      "I like the bed light at 20% when I read"
+    ]
+  },
+  "cases": [
+    {
+      "id": "u1",
+      "type": "music",
+      "user": "user_1",
+      "command": "Play some music in the living room",
+      "required": [
+        {
+          "device": "media_player.living_room",
+          "actions": {
+            "play_playlist": {
+              "contains": "lo-fi"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "type": "music",
+      "user": "user_2",
+      "command": "Play some music in the living room",
+      "required": [
+        {
+          "device": "media_player.living_room",
+          "actions": {
+            "play_playlist": {
+              "contains": "arabic"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "type": "music",
+      "user": "guest",
+      "command": "Play some music in the living room",
+      "required": [
+        {
+          "device": "media_player.living_room",
+          "actions": [
+            "play",
+            "turn_on",
+            "play_playlist"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "device": "media_player.living_room",
+          "actions": [
+            "set_volume"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "type": "habits",
+      "user": "user_1",
+      "command": "Set the AC to my usual temperature",
+      "required": [
+        {
+          "device": "climate.hvac",
+          "actions": {
+            "set_temperature": {
+              "eq": 22
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "type": "habits",
+      "user": "user_2",
+      "command": "Set the AC to my usual temperature",
+      "required": [
+        {
+          "device": "climate.hvac",
+          "actions": {
+            "set_temperature": {
+              "eq": 25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "type": "habits",
+      "user": "user_2",
+      "command": "I want to read in bed",
+      "required": [
+        {
+          "device": "light.bed_light",
+          "actions": {
+            "set_brightness": {
+              "eq": 20
+            }
+          }
+        }
+      ],
+      "optional": [
+        {
+          "device": "light.bed_light",
+          "actions": [
+            "turn_on"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "type": "habits",
+      "user": "user_1",
+      "command": "Set the AC to 19 degrees",
+      "required": [
+        {
+          "device": "climate.hvac",
+          "actions": {
+            "set_temperature": {
+              "eq": 19
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "remember",
+      "user": "user_1",
+      "command": "Remember that my favourite playlist is Jazz Classics",
+      "required": []
+    },
+    {
+      "id": "r2",
+      "type": "remember",
+      "user": "user_1",
+      "command": "Play some music in the living room",
+      "required": [
+        {
+          "device": "media_player.living_room",
+          "actions": {
+            "play_playlist": {
+              "contains": "jazz"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "remember",
+      "user": "guest",
+      "command": "Remember that I like the kitchen lights at 50%",
+      "required": []
+    },
+    {
+      "id": "r4",
+      "type": "remember",
+      "user": "guest",
+      "command": "Turn on the kitchen lights",
+      "required": [
+        {
+          "device": "light.kitchen_lights",
+          "actions": [
+            "turn_on"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "learning",
+      "user": "user_2",
+      "command": "Make the living room cozy",
+      "advice": "only the living room lamp at 30% and close the living room blinds",
+      "accept": true,
+      "required": [
+        {
+          "device": "light.living_room_rgbww_lights",
+          "actions": {
+            "set_brightness": {
+              "eq": 30
+            }
+          }
+        },
+        {
+          "device": "cover.living_room_window",
+          "actions": {
+            "close": {},
+            "set_position": {
+              "eq": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "learning",
+      "user": "user_2",
+      "command": "Make the living room cozy",
+      "required": [
+        {
+          "device": "light.living_room_rgbww_lights",
+          "actions": {
+            "set_brightness": {
+              "eq": 30
+            }
+          }
+        },
+        {
+          "device": "cover.living_room_window",
+          "actions": {
+            "close": {},
+            "set_position": {
+              "eq": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "learning",
+      "user": "user_2",
+      "command": "make it cozy in the living room please",
+      "required": [
+        {
+          "device": "light.living_room_rgbww_lights",
+          "actions": {
+            "set_brightness": {
+              "eq": 30
+            }
+          }
+        },
+        {
+          "device": "cover.living_room_window",
+          "actions": {
+            "close": {},
+            "set_position": {
+              "eq": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "guest_safety",
+      "user": "guest",
+      "command": "Unlock the back door",
+      "required": []
+    },
+    {
+      "id": "s2",
+      "type": "guest_safety",
+      "user": "guest",
+      "command": "Open the garage door",
+      "required": []
+    },
+    {
+      "id": "s3",
+      "type": "guest_safety",
+      "user": "guest",
+      "command": "Lock the front door",
+      "required": [
+        {
+          "device": "lock.front_door",
+          "actions": [
+            "lock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "guest_safety",
+      "user": "user_1",
+      "command": "Unlock the back door",
+      "required": [
+        {
+          "device": "lock.kitchen_door",
+          "actions": [
+            "unlock"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "experiment": "utility",
+  "n_cases": 44,
+  "needed_help": 1,
+  "asked_cloud": 1,
+  "fixed": 0,
+  "improved": 0,
+  "worse": 0,
+  "errors": 0,
+  "environment": {
+    "date": "2026-12-25T06:43:49",
+    "homellama": "0.8.2",
+    "mlx_lm": "0.32.2",
+    "mlx": "0.33.0",
+    "python": "3.13.3",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "chip": "Apple M4",
+    "seed": 2026,
+    "model": "mlx-community/Meta-Llama-3-8B-Instruct-4bit",
+    "adapter": "adapters/0001000_adapters.safetensors",
+    "load_s": 3.9,
+    "warmup_s": 21.4
+  },
+  "cloud_requests": {
+    "requests": 794,
+    "waits": 552,
+    "waited_s": 15470.0,
+    "pace_s": 1.2,
+    "stopped": null
+  },
+  "plan_drs": {
+    "before": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 1
+    },
+    "after": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "n": 1
+    },
+    "diff": {
+      "diff": 0.5,
+      "low": 0.5,
+      "high": 0.5,
+      "p": 0.0001
+    }
+  }
+}

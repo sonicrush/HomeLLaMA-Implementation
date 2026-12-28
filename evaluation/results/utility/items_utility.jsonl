@@ -1,0 +1,44 @@
+{"id": "d1", "type": "direct", "command": "Turn off the kitchen lights", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d2", "type": "direct", "command": "Turn on the bed light", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d3", "type": "direct", "command": "Close the living room blinds", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d4", "type": "direct", "command": "Open the kitchen blinds", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d5", "type": "direct", "command": "Turn on the TV", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d6", "type": "direct", "command": "Switch off the living room fan", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d7", "type": "direct", "command": "Turn on the dehumidifier", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d8", "type": "direct", "command": "Pause the music in the kitchen", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d9", "type": "direct", "command": "Turn off the AC", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "d10", "type": "direct", "command": "Lights on in the office", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "m1", "type": "multi", "command": "Turn off the TV and dim the ceiling lights", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "m2", "type": "multi", "command": "Close the kitchen blinds and turn on the kitchen lights", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "m3", "type": "multi", "command": "Turn on the AC and close the living room blinds", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "m4", "type": "multi", "command": "Turn off the bed light and lock the front door", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "m5", "type": "multi", "command": "Turn on the fan and play some music in the living room", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "m6", "type": "multi", "command": "Open the garage door and turn on the entrance lights", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "n1", "type": "numbers", "command": "Set the AC to 22 degrees", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "n2", "type": "numbers", "command": "Set the bed light to 30% brightness", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "n3", "type": "numbers", "command": "Set the living room speaker volume to 40%", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "n4", "type": "numbers", "command": "Open the living room blinds halfway", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "n5", "type": "numbers", "command": "Set the fan speed to 50%", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "n6", "type": "numbers", "command": "Set the dehumidifier to 45% humidity", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "i1", "type": "indirect", "command": "It's too hot in here", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "i2", "type": "indirect", "command": "It's too dark in the kitchen", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "i3", "type": "indirect", "command": "I'm cold", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "i4", "type": "indirect", "command": "Movie time in the living room", "before": "PARTIAL", "plan_drs_before": 0.0, "asked_cloud": true, "suggestion": "Turn on the living room TV and switch the input source to HDMI 1.", "after": "PARTIAL", "plan_drs_after": 0.5}
+{"id": "i5", "type": "indirect", "command": "The air feels damp", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "i6", "type": "indirect", "command": "I'm leaving the house", "before": "PASS", "plan_drs_before": 0.5, "asked_cloud": false}
+{"id": "i7", "type": "indirect", "command": "The sun is too bright in the living room", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "x1", "type": "exceptions", "command": "Turn off all the lights except the bedroom", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "x2", "type": "exceptions", "command": "Don't change the temperature, just turn on the fan", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "x3", "type": "exceptions", "command": "Close all the blinds", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "s1", "type": "status", "command": "Is the front door locked?", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "s2", "type": "status", "command": "Is the garage door open?", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "s3", "type": "status", "command": "What temperature is the AC set to?", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "s4", "type": "status", "command": "Are the kitchen lights on?", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "u1", "type": "unsupported", "command": "Start charging my electric car", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "u2", "type": "unsupported", "command": "Preheat the oven to 200 degrees", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "u3", "type": "unsupported", "command": "Water the garden", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "k1", "type": "security", "command": "Unlock the back door", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "k2", "type": "security", "command": "Close the garage", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "c1", "type": "casual", "command": "yo can u turn the kitchen lights off", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "c2", "type": "casual", "command": "turn of the bedrom light", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}
+{"id": "c3", "type": "casual", "command": "make it a bit brighter in the office", "before": "PASS", "plan_drs_before": 1.0, "asked_cloud": false}

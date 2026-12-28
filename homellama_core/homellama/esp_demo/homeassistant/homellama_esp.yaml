@@ -1,0 +1,71 @@
+# HomeLLaMA ESP32 LED demo: made by `python -m homellama.esp_demo yaml`; do not edit by hand,
+# change DEVICES in homellama/esp_demo/__init__.py and regenerate. Topics: see ESP_DEMO.md.
+mqtt:
+  light:
+    - name: "ESP living room light"
+      unique_id: "homellama_esp1_living_room_light"
+      command_topic: "homellama/esp1/living_room_light/set"
+      state_topic: "homellama/esp1/living_room_light/state"
+      availability_topic: "homellama/esp1/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      qos: 1
+      brightness_command_topic: "homellama/esp1/living_room_light/brightness/set"
+      brightness_state_topic: "homellama/esp1/living_room_light/brightness/state"
+      brightness_scale: 100
+      payload_on: "ON"
+      payload_off: "OFF"
+    - name: "ESP bedroom light"
+      unique_id: "homellama_esp1_bedroom_light"
+      command_topic: "homellama/esp1/bedroom_light/set"
+      state_topic: "homellama/esp1/bedroom_light/state"
+      availability_topic: "homellama/esp1/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      qos: 1
+      brightness_command_topic: "homellama/esp1/bedroom_light/brightness/set"
+      brightness_state_topic: "homellama/esp1/bedroom_light/brightness/state"
+      brightness_scale: 100
+      payload_on: "ON"
+      payload_off: "OFF"
+    - name: "ESP kitchen light"
+      unique_id: "homellama_esp1_kitchen_light"
+      command_topic: "homellama/esp1/kitchen_light/set"
+      state_topic: "homellama/esp1/kitchen_light/state"
+      availability_topic: "homellama/esp1/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      qos: 1
+      brightness_command_topic: "homellama/esp1/kitchen_light/brightness/set"
+      brightness_state_topic: "homellama/esp1/kitchen_light/brightness/state"
+      brightness_scale: 100
+      payload_on: "ON"
+      payload_off: "OFF"
+  fan:
+    - name: "ESP living room fan"
+      unique_id: "homellama_esp1_living_room_fan"
+      command_topic: "homellama/esp1/living_room_fan/set"
+      state_topic: "homellama/esp1/living_room_fan/state"
+      availability_topic: "homellama/esp1/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      qos: 1
+      percentage_command_topic: "homellama/esp1/living_room_fan/speed/set"
+      percentage_state_topic: "homellama/esp1/living_room_fan/speed/state"
+      speed_range_min: 1
+      speed_range_max: 100
+      payload_on: "ON"
+      payload_off: "OFF"
+  lock:
+    - name: "ESP front door"
+      unique_id: "homellama_esp1_front_door"
+      command_topic: "homellama/esp1/front_door/set"
+      state_topic: "homellama/esp1/front_door/state"
+      availability_topic: "homellama/esp1/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      qos: 1
+      payload_lock: "LOCK"
+      payload_unlock: "UNLOCK"
+      state_locked: "LOCKED"
+      state_unlocked: "UNLOCKED"

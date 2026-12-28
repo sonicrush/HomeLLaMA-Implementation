@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homellama"
+version = "0.12.4"
+description = "HomeLLaMA Modules 3, 4, 6, 7 and 8: local SLM planner, device registry and controller, PrivShield, user preferences, evaluation"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []  # the logic is pure standard library; running the model needs mlx-lm (Apple silicon)
+
+[project.optional-dependencies]
+mlx = ["mlx-lm"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["homellama*"]
+
+[tool.setuptools.package-data]
+homellama = ["devices/*.json", "evaluation/cases/*.json", "slm/*.txt", "privshield/*.txt", "ui/static/*",
+             "esp_demo/homeassistant/*.yaml", "esp_demo/mosquitto/*.conf", "remote/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

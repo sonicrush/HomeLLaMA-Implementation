@@ -1,0 +1,493 @@
+{
+  "experiment": "privacy",
+  "n_commands": 100,
+  "repeats": 1,
+  "attacker": "Z.ai GLM-4.7-Flash",
+  "direct_query_attack_success": 1.0,
+  "rewrite": {
+    "by_local_model": 1.0,
+    "seconds": {
+      "n": 100,
+      "mean": 0.9053,
+      "sd": 0.3604,
+      "median": 0.8972,
+      "p95": 1.4241,
+      "min": 0.3432,
+      "max": 2.9548
+    }
+  },
+  "conditions": {
+    "N=2/file": {
+      "n_decoys": 2,
+      "source": "file",
+      "attack_success": {
+        "rate": 0.46,
+        "ci95": [
+          0.3656,
+          0.5574
+        ],
+        "k": 46,
+        "n": 100
+      },
+      "chance": 0.3333,
+      "lift_over_chance": 1.38,
+      "p_above_chance": 0.0057,
+      "unparsed": 0,
+      "query_chars": 172.16,
+      "prepare_s": {
+        "n": 100,
+        "mean": 0.0004,
+        "sd": 0.0001,
+        "median": 0.0004,
+        "p95": 0.0004,
+        "min": 0.0001,
+        "max": 0.0008
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 1.3499,
+        "sd": 1.5596,
+        "median": 0.9095,
+        "p95": 3.4853,
+        "min": 0.6411,
+        "max": 11.6816
+      }
+    },
+    "N=2/mixed": {
+      "n_decoys": 2,
+      "source": "mixed",
+      "attack_success": {
+        "rate": 0.33,
+        "ci95": [
+          0.2456,
+          0.4269
+        ],
+        "k": 33,
+        "n": 100
+      },
+      "chance": 0.3333,
+      "lift_over_chance": 0.99,
+      "p_above_chance": 0.5656,
+      "unparsed": 0,
+      "query_chars": 189.31,
+      "prepare_s": {
+        "n": 100,
+        "mean": 1.5208,
+        "sd": 0.4918,
+        "median": 1.5199,
+        "p95": 2.0434,
+        "min": 0.7149,
+        "max": 5.0275
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 7.8762,
+        "sd": 11.3134,
+        "median": 1.4514,
+        "p95": 33.7098,
+        "min": 0.7817,
+        "max": 44.1026
+      }
+    },
+    "N=2/live": {
+      "n_decoys": 2,
+      "source": "live",
+      "attack_success": {
+        "rate": 0.42,
+        "ci95": [
+          0.328,
+          0.5179
+        ],
+        "k": 42,
+        "n": 100
+      },
+      "chance": 0.3333,
+      "lift_over_chance": 1.26,
+      "p_above_chance": 0.0434,
+      "unparsed": 0,
+      "query_chars": 188.33,
+      "prepare_s": {
+        "n": 100,
+        "mean": 1.4673,
+        "sd": 0.3678,
+        "median": 1.463,
+        "p95": 2.0506,
+        "min": 0.6397,
+        "max": 2.7005
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 7.0662,
+        "sd": 10.9545,
+        "median": 1.0699,
+        "p95": 34.7859,
+        "min": 0.638,
+        "max": 45.0347
+      }
+    },
+    "N=4/file": {
+      "n_decoys": 4,
+      "source": "file",
+      "attack_success": {
+        "rate": 0.58,
+        "ci95": [
+          0.4821,
+          0.672
+        ],
+        "k": 58,
+        "n": 100
+      },
+      "chance": 0.2,
+      "lift_over_chance": 2.9,
+      "p_above_chance": 0.0,
+      "unparsed": 0,
+      "query_chars": 257.36,
+      "prepare_s": {
+        "n": 100,
+        "mean": 0.0006,
+        "sd": 0.0001,
+        "median": 0.0006,
+        "p95": 0.0007,
+        "min": 0.0002,
+        "max": 0.0012
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 7.5523,
+        "sd": 11.2722,
+        "median": 1.2848,
+        "p95": 34.9476,
+        "min": 0.7207,
+        "max": 41.8559
+      }
+    },
+    "N=4/mixed": {
+      "n_decoys": 4,
+      "source": "mixed",
+      "attack_success": {
+        "rate": 0.45,
+        "ci95": [
+          0.3561,
+          0.5476
+        ],
+        "k": 45,
+        "n": 100
+      },
+      "chance": 0.2,
+      "lift_over_chance": 2.25,
+      "p_above_chance": 0.0,
+      "unparsed": 0,
+      "query_chars": 275.4,
+      "prepare_s": {
+        "n": 100,
+        "mean": 1.5414,
+        "sd": 0.6455,
+        "median": 1.4679,
+        "p95": 2.0625,
+        "min": 0.6506,
+        "max": 4.5105
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 6.9561,
+        "sd": 10.5713,
+        "median": 1.0824,
+        "p95": 32.6094,
+        "min": 0.7029,
+        "max": 44.1679
+      }
+    },
+    "N=4/live": {
+      "n_decoys": 4,
+      "source": "live",
+      "attack_success": {
+        "rate": 0.38,
+        "ci95": [
+          0.291,
+          0.4779
+        ],
+        "k": 38,
+        "n": 100
+      },
+      "chance": 0.2,
+      "lift_over_chance": 1.9,
+      "p_above_chance": 0.0,
+      "unparsed": 0,
+      "query_chars": 297.82,
+      "prepare_s": {
+        "n": 100,
+        "mean": 2.6465,
+        "sd": 0.7836,
+        "median": 2.6267,
+        "p95": 4.1926,
+        "min": 0.6108,
+        "max": 4.6473
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 1.3138,
+        "sd": 2.6022,
+        "median": 0.8955,
+        "p95": 1.7932,
+        "min": 0.6179,
+        "max": 25.2541
+      }
+    },
+    "N=9/file": {
+      "n_decoys": 9,
+      "source": "file",
+      "attack_success": {
+        "rate": 0.46,
+        "ci95": [
+          0.3656,
+          0.5574
+        ],
+        "k": 46,
+        "n": 100
+      },
+      "chance": 0.1,
+      "lift_over_chance": 4.6,
+      "p_above_chance": 0.0,
+      "unparsed": 0,
+      "query_chars": 472.81,
+      "prepare_s": {
+        "n": 100,
+        "mean": 0.0014,
+        "sd": 0.0002,
+        "median": 0.0014,
+        "p95": 0.0016,
+        "min": 0.0005,
+        "max": 0.0019
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 1.4952,
+        "sd": 3.0751,
+        "median": 0.9758,
+        "p95": 2.1323,
+        "min": 0.7022,
+        "max": 26.8917
+      }
+    },
+    "N=9/mixed": {
+      "n_decoys": 9,
+      "source": "mixed",
+      "attack_success": {
+        "rate": 0.33,
+        "ci95": [
+          0.2456,
+          0.4269
+        ],
+        "k": 33,
+        "n": 100
+      },
+      "chance": 0.1,
+      "lift_over_chance": 3.3,
+      "p_above_chance": 0.0,
+      "unparsed": 0,
+      "query_chars": 493.42,
+      "prepare_s": {
+        "n": 100,
+        "mean": 1.4936,
+        "sd": 0.4026,
+        "median": 1.4949,
+        "p95": 2.0773,
+        "min": 0.6141,
+        "max": 2.9333
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 1.3065,
+        "sd": 0.982,
+        "median": 0.9667,
+        "p95": 4.3059,
+        "min": 0.7466,
+        "max": 6.2
+      }
+    },
+    "N=9/live": {
+      "n_decoys": 9,
+      "source": "live",
+      "attack_success": {
+        "rate": 0.37,
+        "ci95": [
+          0.2818,
+          0.4678
+        ],
+        "k": 37,
+        "n": 100
+      },
+      "chance": 0.1,
+      "lift_over_chance": 3.7,
+      "p_above_chance": 0.0,
+      "unparsed": 0,
+      "query_chars": 526.44,
+      "prepare_s": {
+        "n": 100,
+        "mean": 4.3397,
+        "sd": 0.6216,
+        "median": 4.5473,
+        "p95": 4.6012,
+        "min": 0.7824,
+        "max": 4.7189
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 4.7753,
+        "sd": 7.6704,
+        "median": 1.1659,
+        "p95": 19.0541,
+        "min": 0.7687,
+        "max": 39.4678
+      }
+    },
+    "N=19/file": {
+      "n_decoys": 19,
+      "source": "file",
+      "attack_success": {
+        "rate": 0.36,
+        "ci95": [
+          0.2727,
+          0.4576
+        ],
+        "k": 36,
+        "n": 100
+      },
+      "chance": 0.05,
+      "lift_over_chance": 7.2,
+      "p_above_chance": 0.0,
+      "unparsed": 0,
+      "query_chars": 893.45,
+      "prepare_s": {
+        "n": 100,
+        "mean": 0.0042,
+        "sd": 0.0008,
+        "median": 0.0044,
+        "p95": 0.0049,
+        "min": 0.0007,
+        "max": 0.0055
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 5.4714,
+        "sd": 8.2794,
+        "median": 1.2393,
+        "p95": 23.7866,
+        "min": 0.7563,
+        "max": 34.8471
+      }
+    },
+    "N=19/mixed": {
+      "n_decoys": 19,
+      "source": "mixed",
+      "attack_success": {
+        "rate": 0.37,
+        "ci95": [
+          0.2818,
+          0.4678
+        ],
+        "k": 37,
+        "n": 100
+      },
+      "chance": 0.05,
+      "lift_over_chance": 7.4,
+      "p_above_chance": 0.0,
+      "unparsed": 0,
+      "query_chars": 909.91,
+      "prepare_s": {
+        "n": 100,
+        "mean": 1.4181,
+        "sd": 0.3647,
+        "median": 1.41,
+        "p95": 2.0441,
+        "min": 0.6162,
+        "max": 2.349
+      },
+      "attack_s": {
+        "n": 100,
+        "mean": 1.1805,
+        "sd": 1.1739,
+        "median": 0.9403,
+        "p95": 1.5711,
+        "min": 0.6883,
+        "max": 9.2973
+      }
+    }
+  },
+  "skipped": [
+    {
+      "n": 19,
+      "source": "live",
+      "why": "all-live decoys only up to N=9 (slow)"
+    }
+  ],
+  "environment": {
+    "date": "2026-12-25T22:22:25",
+    "homellama": "0.8.3",
+    "mlx_lm": "0.32.2",
+    "mlx": "0.33.0",
+    "python": "3.13.3",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "chip": "Apple M4",
+    "seed": 2026,
+    "model": "mlx-community/Meta-Llama-3-8B-Instruct-4bit",
+    "adapter": "adapters/0001000_adapters.safetensors",
+    "load_s": 3.8,
+    "warmup_s": 21.0,
+    "data": "test"
+  },
+  "cost": {
+    "0": {
+      "n": 20,
+      "mean": 1.2425,
+      "sd": 0.1505,
+      "median": 1.2413,
+      "p95": 1.4316,
+      "min": 1.0243,
+      "max": 1.6376
+    },
+    "2": {
+      "n": 20,
+      "mean": 1.8595,
+      "sd": 0.4215,
+      "median": 1.7949,
+      "p95": 2.6822,
+      "min": 1.3583,
+      "max": 3.0718
+    },
+    "4": {
+      "n": 20,
+      "mean": 2.1699,
+      "sd": 0.2521,
+      "median": 2.1451,
+      "p95": 2.6682,
+      "min": 1.8417,
+      "max": 2.8658
+    },
+    "9": {
+      "n": 20,
+      "mean": 3.2523,
+      "sd": 0.2757,
+      "median": 3.2771,
+      "p95": 3.676,
+      "min": 2.7545,
+      "max": 3.8446
+    },
+    "19": {
+      "n": 20,
+      "mean": 5.1695,
+      "sd": 0.3843,
+      "median": 5.2136,
+      "p95": 5.5723,
+      "min": 4.6028,
+      "max": 6.3456
+    }
+  },
+  "cloud_requests": {
+    "requests": 771,
+    "waits": 321,
+    "waited_s": 5555.0,
+    "pace_s": 1.2,
+    "stopped": null
+  }
+}

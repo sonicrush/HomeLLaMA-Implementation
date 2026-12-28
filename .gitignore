@@ -1,0 +1,42 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# ---- Secrets: never commit these ----
+.env
+*.env
+**/secrets.h
+*_key
+*.key
+*.pem
+
+# ---- Personal data written while the assistant runs ----
+voice_data/
+interaction_data/
+profiles/
+logs/
+
+# ---- Large model files (downloaded, not committed) ----
+models/*
+!models/.gitkeep
+*.gguf
+*.bin
+*.safetensors
+# ...except the small trained LoRA adapter
+!training/adapters/*.safetensors
+
+# ---- Docker and Home Assistant state ----
+homeassistant_config/
+mosquitto_data/
+
+# ---- OS clutter ----
+.DS_Store
+__MACOSX/

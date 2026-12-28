@@ -1,0 +1,196 @@
+[
+  {
+    "id": "c1",
+    "type": "correction",
+    "command": "Turn off the bedroom lights",
+    "correction": "actually set them to 30%",
+    "required": [
+      {
+        "device": "light.bed_light",
+        "actions": {
+          "set_brightness": {
+            "eq": 30
+          }
+        }
+      }
+    ],
+    "optional": [
+      {
+        "device": "light.bed_light",
+        "actions": [
+          "turn_on"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "type": "correction",
+    "command": "Turn on the kitchen lights",
+    "correction": "make it 50 percent",
+    "required": [
+      {
+        "device": "light.kitchen_lights",
+        "actions": {
+          "set_brightness": {
+            "eq": 50
+          }
+        }
+      }
+    ],
+    "optional": [
+      {
+        "device": "light.kitchen_lights",
+        "actions": [
+          "turn_on"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "type": "correction",
+    "command": "Set the AC to 22 degrees",
+    "correction": "no, make it 24",
+    "required": [
+      {
+        "device": "climate.hvac",
+        "actions": {
+          "set_temperature": {
+            "eq": 24
+          }
+        }
+      }
+    ],
+    "optional": [
+      {
+        "device": "climate.hvac",
+        "actions": [
+          "turn_on"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "type": "correction",
+    "command": "Close the living room blinds",
+    "correction": "the kitchen ones instead",
+    "required": [
+      {
+        "device": "cover.kitchen_window",
+        "actions": [
+          "close"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "type": "correction",
+    "command": "Turn off the living room lamp",
+    "correction": "and the ceiling lights too",
+    "required": [
+      {
+        "device": "light.living_room_rgbww_lights",
+        "actions": [
+          "turn_off"
+        ]
+      },
+      {
+        "device": "light.ceiling_lights",
+        "actions": [
+          "turn_off"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "type": "correction",
+    "command": "Play some music in the living room",
+    "correction": "on the kitchen speaker instead",
+    "required": [
+      {
+        "device": "media_player.kitchen",
+        "actions": [
+          "play"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "device": "media_player.kitchen",
+        "actions": [
+          "turn_on"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "type": "correction",
+    "command": "Set the office lights to 80%",
+    "correction": "dimmer, 40%",
+    "required": [
+      {
+        "device": "light.office_rgbw_lights",
+        "actions": {
+          "set_brightness": {
+            "eq": 40
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "type": "correction",
+    "command": "Lock the front door",
+    "correction": "the back door too",
+    "required": [
+      {
+        "device": "lock.front_door",
+        "actions": [
+          "lock"
+        ]
+      },
+      {
+        "device": "lock.kitchen_door",
+        "actions": [
+          "lock"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "type": "correction",
+    "command": "Turn on the fan",
+    "correction": "never mind the fan, open the living room blinds",
+    "required": [
+      {
+        "device": "cover.living_room_window",
+        "actions": [
+          "open"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "type": "correction",
+    "command": "Set the living room speaker volume to 70",
+    "correction": "too loud, 40",
+    "required": [
+      {
+        "device": "media_player.living_room",
+        "actions": {
+          "set_volume": {
+            "eq": 40
+          }
+        }
+      }
+    ]
+  }
+]

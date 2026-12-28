@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homellama-interaction-manager"
+version = "1.0.0"
+description = "HomeLLaMA Module 5: multi-party interaction (Accept/Advice/Reject) between user, local SLM, PrivShield and the device controller"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []  # zero runtime dependencies (pure standard library)
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = ["interaction_manager"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

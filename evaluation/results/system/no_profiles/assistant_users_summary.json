@@ -1,0 +1,42 @@
+{
+  "name": "users",
+  "n": 18,
+  "verdicts": {
+    "FAIL": 8,
+    "PASS": 10
+  },
+  "by_type": {
+    "music": {
+      "FAIL": 2,
+      "PASS": 1
+    },
+    "habits": {
+      "FAIL": 3,
+      "PASS": 1
+    },
+    "remember": {
+      "PASS": 3,
+      "FAIL": 1
+    },
+    "learning": {
+      "PASS": 1,
+      "FAIL": 2
+    },
+    "guest_safety": {
+      "PASS": 4
+    }
+  },
+  "speed": {
+    "median_total_s": 1.96,
+    "median_step1_s": 0.39,
+    "median_step3_s": 1.57,
+    "slowest_s": 8.87,
+    "step1_cache": "on (325 of 328 fixed tokens read once; at token 325 the fixed part alone has 'assistant<|end_header_id|>\\n\\n' where the full prompt has 'user<|end_header_id|>\\n\\n')",
+    "step3_cache": "on (1544 of 1547 fixed tokens read once; at token 1544 the fixed part alone has 'assistant<|end_header_id|>\\n\\n' where the full prompt has 'user<|end_header_id|>\\n\\n')"
+  },
+  "prompts": {
+    "step1": "44db73cfe86f",
+    "step3": "3138223b7ba8"
+  },
+  "date": "2026-12-25T02:39:09"
+}

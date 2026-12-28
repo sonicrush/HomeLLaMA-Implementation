@@ -1,0 +1,35 @@
+{
+  "_comment": "Example configuration for Module 1. Pass to VoiceRecognition via VoiceRecognitionConfig.from_json('config.json'). Missing keys keep their defaults (see voice_recognition/config.py). HOMELLAMA_MODELS_DIR env var overrides the default 'models' root.",
+
+  "stt": {
+    "model_type": "transducer",
+    "model_dir": "models/asr",
+    "use_int8": false,
+    "num_threads": 2,
+    "decoding_method": "greedy_search",
+    "lowercase_output": true
+  },
+
+  "speaker_id": {
+    "model_source": "speechbrain/spkrec-ecapa-voxceleb",
+    "model_dir": "models/spkrec-ecapa-voxceleb",
+    "db_path": "voice_data/speaker_db.json",
+    "threshold": 0.55,
+    "device": "cpu",
+    "min_enroll_speech_seconds": 2.0,
+    "min_identify_speech_seconds": 0.8,
+    "max_embeddings_per_user": 10
+  },
+
+  "audio": {
+    "sample_rate": 16000,
+    "frame_ms": 30,
+    "silence_db": -50.0,
+    "min_snr_db": 8.0,
+    "reject_noisy": true,
+    "min_speech_seconds": 0.3,
+    "trim_silence": true,
+    "trim_padding_seconds": 0.15,
+    "max_duration_seconds": 30.0
+  }
+}

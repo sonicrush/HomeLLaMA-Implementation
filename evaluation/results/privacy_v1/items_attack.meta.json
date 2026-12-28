@@ -1,0 +1,5 @@
+{
+ "attacker": "Z.ai GLM-4.7-Flash",
+ "prompt": "bfdd6a5bdb2b",
+ "weights": "mlx-community/Meta-Llama-3-8B-Instruct-4bit|0001000_adapters.safetensors|3411333|1795722517"
+}

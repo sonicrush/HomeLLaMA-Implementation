@@ -1,0 +1,12 @@
+# HomeLLaMA Module 5 -- what NOT to commit
+
+# interaction records contain user commands + approved plans (personal
+# data per the paper's privacy model); keep them local
+interaction_data/
+
+# generated artifacts
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+interaction_manager_single.py

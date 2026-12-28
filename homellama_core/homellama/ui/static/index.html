@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeLLaMA</title>
+<style>
+:root {
+  --plaster: #EEF0EC; --panel: #E2E6E1; --card: #F7F8F5; --line: #C9D0CA;
+  --ink: #1F2A2E; --muted: #5C6B70; --lamp: #E3A21A; --lamp-soft: #F6E3B4; --danger: #A8402F;
+  --p0: #2F7F86; --p1: #7A4E8C; --p2: #5F7A2E; --p3: #3E5BA9; --guest: #8A9497;
+  --font: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --plaster: #172124; --panel: #1D292D; --card: #22303A; --line: #34454C;
+    --ink: #E4EAE8; --muted: #9AAAB0; --lamp: #F0B43A; --lamp-soft: #4A3A16; --danger: #E07A66;
+    --p0: #5FB3BA; --p1: #B48AC6; --p2: #9DB55E; --p3: #8DA6E6; --guest: #7C878A;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--plaster); color: var(--ink); font: 400 16px/1.45 var(--font);
+  display: grid; grid-template-rows: auto 1fr; -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+/* ---- top bar ---- */
+.bar { display: flex; align-items: center; gap: 18px; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 600; font-size: 19px; letter-spacing: .01em; display: flex; align-items: center; gap: 10px; }
+.brand svg { width: 22px; height: 22px; }
+.status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.lamp { width: 9px; height: 9px; border-radius: 50%; background: var(--line); flex: none; }
+.lamp.loading { background: var(--lamp); animation: pulse 1.6s ease-in-out infinite; }
+.lamp.ready { background: var(--p0); }
+.lamp.error { background: var(--danger); }
+@keyframes pulse { 50% { opacity: .35; } }
+.mode { font-size: 13.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.typing { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.typing select { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; color: var(--ink); }
+
+/* ---- layout ---- */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 0; }
+.talk { display: grid; grid-template-rows: 1fr auto; min-height: 0; }
+.board { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 22px 22px 40px; }
+
+/* ---- conversation ---- */
+.log { list-style: none; margin: 0; padding: 26px 32px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.log > li { max-width: 70ch; }
+.who { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.who::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--c, var(--guest)); }
+.who.home::before { border-radius: 50%; background: var(--ink); width: 7px; height: 7px; }
+.said { margin: 2px 0 0; font-size: 17px; }
+.heard { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.note { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+.error { color: var(--danger); font-size: 14.5px; margin: 2px 0 0; }
+.slip { margin-top: 6px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--guest));
+        border-radius: 6px; padding: 12px 16px 14px; }
+.slip h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.slip ol { margin: 0 0 10px; padding-left: 20px; }
+.slip li { margin: 3px 0; }
+.manifest { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 4px; }
+.manifest li { display: grid; grid-template-columns: 3.2em 1fr; column-gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 8px; background: var(--plaster); }
+.manifest .id { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.manifest li.yours { background: var(--lamp-soft); }
+.manifest .mark { grid-column: 2; font-size: 12px; color: var(--ink); opacity: .7; }
+.cloud-idea { border-left: 3px solid var(--lamp); padding: 2px 0 2px 12px; margin: 4px 0 10px; border-radius: 0; }
+.cloud-idea .src { font-size: 13px; color: var(--muted); }
+.cloud-idea p { margin: 2px 0 0; }
+.cloud-idea .sent { margin-top: 6px; font-size: 14px; }
+.cloud-idea .sent summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.setting select { width: 100%; font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--plaster); color: var(--ink); }
+.asks { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-left: 8px; }
+.asks::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lamp); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border-radius: 999px; padding: 6px 16px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-weight: 500; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--ink); color: var(--plaster); border-color: var(--ink); }
+.btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.btn:disabled { opacity: .45; cursor: default; }
+.hint { color: var(--muted); font-size: 13.5px; }
+.slip.closed .actions, .slip.closed .hint { display: none; }
+.results { list-style: none; margin: 4px 0 0; padding: 0; }
+.results li { font-size: 15px; display: flex; gap: 8px; align-items: baseline; }
+.results .tag { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; flex: none; }
+.results .detail { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.offer input { width: 100%; margin: 8px 0; }
+.suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.intro h1 { font-size: 30px; font-weight: 500; line-height: 1.2; margin: 6px 0 8px; max-width: 30ch; }
+.suggest .btn { border-radius: 10px; text-align: left; }
+.intro p { color: var(--muted); margin: 0; max-width: 56ch; }
+
+/* ---- composer ---- */
+.composer { display: flex; align-items: center; gap: 16px; padding: 14px 32px 20px; border-top: 1px solid var(--line); }
+.field { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 16px; }
+.field::placeholder { color: var(--muted); }
+.dial { width: 64px; height: 64px; flex: none; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; position: relative; }
+.dial svg { width: 64px; height: 64px; display: block; }
+.dial .face { fill: var(--panel); stroke: var(--line); }
+.dial .track { fill: none; stroke: var(--line); stroke-width: 4; }
+.dial .ring { fill: none; stroke: var(--lamp); stroke-width: 4; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 32px 32px;
+              stroke-dasharray: 169.6; stroke-dashoffset: 169.6; }
+.dial .mic { fill: var(--ink); }
+.dial .ring { opacity: 0; }
+.dial.listening .ring, .dial.working .ring { opacity: 1; }
+.dial:hover .face { stroke: var(--muted); }
+.dial.listening .face { fill: var(--lamp-soft); }
+.dial.speaking .face { stroke: var(--lamp); stroke-width: 2; }
+.dial.working .ring { stroke: var(--muted); stroke-dashoffset: 120; animation: spin 1.1s linear infinite; }
+.dial:disabled { cursor: default; opacity: .4; }
+@keyframes spin { to { transform: rotate(270deg); } }
+.dial-label { position: absolute; left: 0; right: 0; top: 68px; text-align: center; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* ---- household board ---- */
+.board h2 { font-size: 22px; font-weight: 500; margin: 0 0 4px; }
+.board > p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.people { list-style: none; margin: 0 0 10px; padding: 0; border-top: 1px solid var(--line); }
+.people li { border-bottom: 1px solid var(--line); }
+.person-btn { display: grid; grid-template-columns: 6px 1fr; gap: 12px; width: 100%; text-align: left; border: 0; background: none; padding: 10px 4px; cursor: pointer; }
+.person-btn .tab { border-radius: 3px; background: var(--c, var(--guest)); }
+.person-btn.guest .tab { background: repeating-linear-gradient(180deg, var(--guest) 0 4px, transparent 4px 7px); }
+.person-btn .name { font-weight: 600; }
+.person-btn .facts { color: var(--muted); font-size: 13.5px; }
+.person-btn[aria-expanded="true"] { background: var(--card); }
+.add input, .editor input[type="text"], .editor input[type="number"] {
+  width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.msg { font-size: 13.5px; min-height: 1.2em; margin: 4px 0 0; color: var(--muted); }
+.msg.bad { color: var(--danger); }
+.editor { margin: 18px 0 8px; padding-top: 16px; border-top: 2px solid var(--c, var(--line)); }
+.editor h3 { font-size: 20px; font-weight: 500; margin: 0 0 2px; }
+.editor h4 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; }
+.editor > p, .editor .sub { color: var(--muted); font-size: 14px; margin: 0; }
+.pref { display: grid; grid-template-columns: 1fr 120px; gap: 4px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.pref label { font-weight: 500; }
+.pref .unit { display: flex; align-items: center; gap: 6px; }
+.pref .sub, .pref .msg { grid-column: 1 / -1; margin: 0; }
+.pref.text { grid-template-columns: 1fr; }
+.items { list-style: none; margin: 6px 0 8px; padding: 0; }
+.items li { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.items .plan { color: var(--muted); font-size: 13px; display: block; }
+.link { border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; font-size: 13.5px; flex: none; }
+.link.danger { color: var(--danger); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.phones { margin: 0 0 26px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.phones .qr-row { display: flex; gap: 16px; align-items: flex-start; }
+.phones .qr { flex: none; width: 152px; height: 152px; background: #fff; border-radius: 10px; padding: 4px; }
+.phones .qr svg { width: 100%; height: 100%; display: block; }
+.phones .link-text { font-size: 12.5px; color: var(--muted); word-break: break-all; margin: 0; }
+.phones .row { margin-top: 10px; gap: 14px; }
+details.settings { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
+details.settings summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.settings .sub { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.setting { margin: 14px 0; }
+.setting label { display: flex; justify-content: space-between; font-weight: 500; }
+.setting input[type="range"] { width: 100%; accent-color: var(--lamp); }
+.setting output { font-variant-numeric: tabular-nums; color: var(--muted); }
+.setting.toggle label, .setting .toggle label { justify-content: flex-start; gap: 8px; align-items: center; }
+.setting.toggle input, .setting .toggle input { accent-color: var(--lamp); width: 18px; height: 18px; }
+
+@media (max-width: 900px) {
+  body { grid-template-rows: auto auto; }
+  .layout { grid-template-columns: 1fr; }
+  .talk { min-height: 70vh; }
+  .board { border-left: 0; border-top: 1px solid var(--line); }
+  .log { padding: 20px 18px 10px; }
+  .composer { padding: 12px 18px 24px; position: sticky; bottom: 0; background: var(--plaster); }
+  .typing span { display: none; }
+  .bar { flex-wrap: wrap; gap: 10px 14px; padding: 12px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp.loading, .dial.working .ring { animation: none; }
+  .dial .ring { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+    HomeLLaMA
+  </div>
+  <div class="status" role="status"><span class="lamp loading" id="lamp"></span><span id="status-text">Starting…</span></div>
+  <span class="mode" id="mode" hidden></span>
+  <label class="typing"><span>Typing as</span> <select id="typing-user" aria-label="Who is typing"><option value="guest">Guest</option></select></label>
+</header>
+
+<main class="layout">
+  <section class="talk" aria-label="Conversation">
+    <ol class="log" id="log" aria-live="polite">
+      <li class="intro" id="intro">
+        <h1>Tell the house what you need.</h1>
+        <p>Press the microphone and speak. The home says what it will do and asks if you are satisfied: answer yes, no, a change, or "use the cloud". Typing works too. Nothing runs until you agree, and the home learns how each person likes things.</p>
+        <div class="suggest" id="suggest"></div>
+      </li>
+    </ol>
+    <form class="composer" id="composer" autocomplete="off">
+      <button type="button" class="dial" id="mic" aria-label="Speak a command" disabled>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="face" cx="32" cy="32" r="30"/>
+          <circle class="track" cx="32" cy="32" r="27"/>
+          <circle class="ring" id="ring" cx="32" cy="32" r="27"/>
+          <rect class="mic" x="27" y="17" width="10" height="19" rx="5"/>
+          <path class="mic" d="M22 31a10 10 0 0 0 20 0h-3a7 7 0 0 1-14 0zM30.5 41h3v6h-3z"/>
+        </svg>
+        <span class="dial-label" id="dial-label"></span>
+      </button>
+      <input class="field" id="say" placeholder="Type a command and press Enter" aria-label="Command" disabled>
+    </form>
+  </section>
+
+  <aside class="board" aria-label="Household">
+    <section class="phones" id="phones" hidden aria-labelledby="phones-title">
+      <h2 id="phones-title">Phones</h2>
+      <p>Scan with a phone's camera to open the phone page.</p>
+      <div class="qr-row">
+        <div class="qr" id="phone-qr" hidden></div>
+        <div>
+          <p class="link-text" id="phone-link-text"></p>
+          <div class="row">
+            <button type="button" class="link" id="phone-copy" hidden>Copy link</button>
+            <button type="button" class="link" id="phone-check">Check again</button>
+            <button type="button" class="link danger" id="phone-new">New link</button>
+          </div>
+          <p class="msg" id="phone-note"></p>
+        </div>
+      </div>
+    </section>
+    <h2>Household</h2>
+    <p>Who the home knows, their voices and what they like.</p>
+    <ul class="people" id="people"></ul>
+    <form class="add" id="add-person">
+      <input id="new-name" placeholder="Add a person: type a name and press Enter" aria-label="New person's name" maxlength="64">
+      <p class="msg" id="add-msg"></p>
+    </form>
+    <section class="editor" id="editor" hidden></section>
+    <details class="settings" id="settings">
+      <summary>Settings</summary>
+      <div id="settings-body"><p class="msg">Available once the model has loaded.</p></div>
+    </details>
+  </aside>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") n.className = v;
+    else if (k === "style") n.style.cssText = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v === true) n.setAttribute(k, "");
+    else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid.nodeType ? kid : String(kid));
+  return n;
+};
+async function api(method, path, body) {
+  const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {},
+                                  body: body ? JSON.stringify(body) : undefined });
+  let data = {};
+  try { data = await res.json(); } catch { data = { error: "The assistant didn't answer. Is it still running in the terminal?" }; }
+  if (!res.ok) throw new Error(data.error || `The assistant answered with error ${res.status}.`);
+  return data;
+}
+
+const state = { ready: false, busy: false, pending: null, people: [], voice: false, voiceNote: "",
+                seconds: 5, threshold: 0.3, selected: null, mode: "dry run",
+                expects: null,      // what the home is listening for: "decision", "confirm", "offer"
+                voiceTurn: false,   // the conversation is being spoken, so replies are spoken too
+                handsFree: true };  // say replies out loud and listen for the answer by itself
+try { state.handsFree = localStorage.getItem("homellama.handsFree") !== "off"; } catch { /* storage unavailable */ }
+const HUES = ["--p0", "--p1", "--p2", "--p3"];
+function colourOf(name) {
+  if (!name || name === "guest") return "var(--guest)";
+  let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return `var(${HUES[h % HUES.length]})`;
+}
+const label = (name) => (!name || name === "guest") ? "Guest" : name;
+
+/* ---------------- conversation ---------------- */
+const log = $("log"), say = $("say"), mic = $("mic");
+function add(node) { $("intro")?.remove(); log.append(node); node.scrollIntoView({ block: "end", behavior: "smooth" }); return node; }
+// a decided plan stays in the log but loses its buttons; one-time offers stay answerable
+function closeSlips() { log.querySelectorAll(".slip.open:not(.offer)").forEach((s) => { s.classList.replace("open", "closed"); }); }
+const shortDetail = (d) => String(d).replace(/\s*\{.*\}\s*$/s, "");
+function setBusy(on, what) {
+  state.busy = on;
+  say.disabled = on || !state.ready;
+  mic.disabled = on || !state.ready || !state.voice;
+  log.querySelectorAll(".slip.open button, .offer button, .offer input").forEach((b) => (b.disabled = on));
+  mic.classList.toggle("working", on && what !== "listen");
+  if (!on) { say.placeholder = state.pending ? "Type a correction and press Enter" : "Type a command and press Enter"; }
+}
+
+function youSaid(text, user, heard) {
+  const li = el("li", { style: `--c:${colourOf(user)}` },
+    el("div", { class: "who" }, label(user)),
+    el("p", { class: "said" }, text));
+  if (heard) {
+    li.append(el("div", { class: "heard" }, heard.taken_as
+      ? `Spoken. Too short to recognise the voice, so it counts as ${heard.taken_as}'s answer.`
+      : heard.too_short ? "Spoken. Too short to recognise the voice."
+      : heard.recognised
+      ? `Spoken. Voice recognised as ${heard.user} (match ${heard.score.toFixed(2)}).`
+      : `Spoken. Voice not recognised (best match ${heard.score.toFixed(2)}, needs ${Number(heard.needs).toFixed(2)}), so this is the guest.`));
+  }
+  return add(li);
+}
+function homeSays(...kids) { return add(el("li", {}, el("div", { class: "who home" }, "Home"), ...kids)); }
+function resultsList(results) {
+  if (!results.length) return null;
+  return el("ul", { class: "results" }, results.map((r) => el("li", {},
+    el("span", { class: "tag" }, { "dry run": "Dry run", done: "Done", answered: "Status", skipped: "Skipped", error: "Error" }[r.status] || r.status),
+    el("span", {}, r.status === "answered" ? `${r.device}: ${r.detail}` : (r.text || r.device),
+      r.status !== "answered" ? el("span", { class: "detail" }, ` ${shortDetail(r.detail)}`) : null))));
+}
+
+function show(r) {
+  if (["awaiting", "confirm", "missed"].includes(r.state) && r.plan) state.pending = r; else if (r.state !== "missed") state.pending = null;
+  state.expects = r.expects;
+  if (["offer_saved", "offer_declined"].includes(r.state)) {
+    const open = [...log.querySelectorAll(".offer.open")].pop();
+    if (open) open.replaceChildren(el("p", { class: "note" }, r.message)); else homeSays(el("p", { class: "note" }, r.message));
+    refreshPeople(); return;
+  }
+  if (r.state === "confirm") { homeSays(confirmSlip(r)); return; }
+  if (r.state === "missed") { homeSays(el("p", { class: "note" }, r.say), r.plan ? planSlip(r) : null); return; }
+  const kids = [];
+  if (r.cloud) kids.push(el("div", { class: "cloud-idea" },
+    el("span", { class: "src" }, `${r.cloud.provider} suggested (${r.cloud.seconds}s)`), el("p", {}, r.cloud.suggestion),
+    el("details", { class: "sent" }, el("summary", {}, `What was sent: ${r.cloud.sent.lines.length} commands, yours hidden among them`),
+      el("ol", { class: "manifest" }, r.cloud.sent.lines.map((l) => el("li", { class: l.yours ? "yours" : "" },
+        el("span", { class: "id" }, l.id), el("span", { class: "text" }, l.text),
+        l.yours ? el("span", { class: "mark" }, "yours, only this Mac knows") : null))))));
+  if (r.message) kids.push(el("p", { class: r.state === "failed" ? "error" : "note" }, r.message));
+  if (r.state === "awaiting") kids.push(planSlip(r));
+  if (r.state === "done") {
+    kids.push(resultsList(r.results));
+    if (r.learned) kids.push(el("p", { class: "note" }, `Saved to ${label(r.user)}'s learned plans.`));
+  }
+  if (r.state === "cancelled") kids.push(el("p", { class: "note" }, "Cancelled. Nothing ran."));
+  if (r.state === "answered") kids.push(resultsList(r.results));
+  if (r.problems?.length && r.state !== "awaiting") kids.push(el("p", { class: "note" }, r.problems.join(" ")));
+  if (kids.length) homeSays(...kids);
+  if (r.offer) homeSays(offerSlip(r.offer, r.user));
+  if (["saved", "done"].includes(r.state)) refreshPeople();
+}
+
+function askCloud() {
+  closeSlips();
+  youSaid("Use the cloud", state.pending?.user);
+  run(() => api("POST", "/api/cloud"), "cloud");
+}
+
+function confirmSlip(r) {
+  return el("div", { class: "slip open", style: `--c:${colourOf(r.user)}` },
+    el("h3", {}, r.say.replace(/ Say yes to confirm, or no to cancel\.$/, "")),
+    el("div", { class: "actions" },
+      el("button", { type: "button", class: "btn primary", onclick: () => decide("accept", null, true) }, "Yes, run it"),
+      el("button", { type: "button", class: "btn", onclick: () => decide("cancel") }, "Cancel")),
+    el("p", { class: "hint" }, "Or say yes or no."));
+}
+
+function planSlip(r) {
+  const p = r.plan;
+  const slip = el("div", { class: "slip open", style: `--c:${colourOf(r.user)}` },
+    el("h3", {}, `${p.revision ? "Revised plan" : "Plan"} for ${label(r.user)}`),
+    el("ol", {}, p.actions.map((a) => el("li", {}, a.text, a.confirm ? el("span", { class: "asks" }, "needs approval") : null))));
+  if (p.problems.length) slip.append(el("p", { class: "note" }, `Left out: ${p.problems.join("; ")}`));
+  const risky = p.actions.some((a) => a.confirm);
+  // one approval: a click here (the person is at the Mac), or a spoken "yes, I confirm that" from whoever asked
+  const run = el("button", { type: "button", class: "btn primary", onclick: () => decide("accept", null, risky) }, "Run it");
+  const row = el("div", { class: "actions" }, run,
+    el("button", { type: "button", class: "btn", onclick: askCloud, title: "Don't run this; ask a cloud model through PrivShield" }, "Use the cloud"),
+    el("button", { type: "button", class: "btn", onclick: () => decide("cancel") }, "Cancel"));
+  slip.append(row, el("p", { class: "hint" }, "Or type a correction below and press Enter."));
+  return slip;
+}
+
+function offerSlip(offer, user) {
+  const input = el("input", { class: "field", placeholder: `${offer.placeholder || "Your answer"}, then Enter`, "aria-label": offer.placeholder || "Answer" });
+  const msg = el("p", { class: "msg" });
+  const slip = el("div", { class: "slip open offer", style: `--c:${colourOf(user)}` },
+    el("h3", {}, offer.prompt), input, msg,
+    el("div", { class: "actions" }, el("button", { type: "button", class: "btn", onclick: () => answer("") }, "Don't ask again")));
+  async function answer(text) {
+    try {
+      setBusy(true);
+      const res = await api("POST", "/api/offer", { user, name: offer.name, answer: text });
+      slip.replaceChildren(el("p", { class: "note" }, res.message));
+      refreshPeople();
+    } catch (e) { msg.textContent = e.message; msg.classList.add("bad"); }
+    finally { setBusy(false); }
+  }
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (input.value.trim()) answer(input.value); } });
+  setTimeout(() => input.focus(), 50);
+  return slip;
+}
+
+async function run(fn, what) {
+  setBusy(true, what);
+  let r = null;
+  try { r = await fn(); show(r); }
+  catch (e) { homeSays(el("p", { class: "error" }, e.message)); }
+  finally { setBusy(false); say.focus(); }
+  if (r) talkBack(r);
+}
+
+/* ---------------- speaking and listening ---------------- */
+let chosenVoice = null;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = speechSynthesis.getVoices();
+  return voices.find((v) => v.lang === "en-US" && v.localService && /Samantha|Ava|Allison|Susan|Alex/.test(v.name))
+      || voices.find((v) => v.lang === "en-US" && v.localService) || voices.find((v) => v.lang?.startsWith("en")) || null;
+}
+if ("speechSynthesis" in window) speechSynthesis.addEventListener?.("voiceschanged", () => { chosenVoice = pickVoice(); });
+function speakText(text) {
+  return new Promise((resolve) => {
+    if (!text || !("speechSynthesis" in window)) return resolve();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 1.02;
+    chosenVoice = chosenVoice || pickVoice(); if (chosenVoice) u.voice = chosenVoice;
+    let finished = false;
+    const finish = () => { if (!finished) { finished = true; resolve(); } };
+    u.onend = finish; u.onerror = finish;
+    setTimeout(finish, Math.min(25000, 2000 + text.length * 85));   // in case the browser never says it ended
+    speechSynthesis.speak(u);
+  });
+}
+async function talkBack(r) {
+  if (!state.voiceTurn || !state.handsFree || !r.say) return;
+  mic.classList.add("speaking"); $("dial-label").textContent = "Speaking";
+  await speakText(r.say);
+  mic.classList.remove("speaking"); $("dial-label").textContent = "";
+  if (r.expects && state.voice && !state.busy) setTimeout(listen, 350);   // listen for the answer
+}
+function sendCommand(text) {
+  state.voiceTurn = false;
+  closeSlips();
+  const user = $("typing-user").value;
+  youSaid(text, user);
+  run(() => api("POST", "/api/command", { text, user }));
+}
+function decide(decision, text, confirmed) {
+  closeSlips();
+  if (decision === "correct") youSaid(text, state.pending?.user);
+  run(() => api("POST", "/api/decide", { decision, text, confirmed }));
+}
+say.closest("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = say.value.trim();
+  if (!text || state.busy) return;
+  say.value = "";
+  state.pending ? decide("correct", text) : sendCommand(text);
+});
+
+async function listen() {
+  if (state.busy || !state.voice) return;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  state.voiceTurn = true;
+  const answering = state.expects;
+  const seconds = answering && answering !== "decision" ? Math.min(state.seconds, 4) : state.seconds;
+  closeSlips();                     // the question being answered loses its buttons
+  const ring = $("ring");
+  ring.style.transition = "none"; ring.style.strokeDashoffset = "169.6";
+  mic.classList.add("listening"); $("dial-label").textContent = answering ? "Your answer" : "Listening";
+  say.placeholder = answering ? `Listening for your answer (${seconds} seconds).` : `Listening for ${seconds} seconds. Say your command now.`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    ring.style.transition = `stroke-dashoffset ${seconds}s linear`; ring.style.strokeDashoffset = "0";
+  }));
+  setBusy(true, "listen");
+  let r = null;
+  try {
+    const p = api("POST", "/api/listen");
+    setTimeout(() => { mic.classList.remove("listening"); mic.classList.add("working"); $("dial-label").textContent = "Working"; }, seconds * 1000);
+    r = await p;
+    if (r.heard?.transcript) youSaid(r.heard.transcript, r.heard.user, r.heard);
+    show(r);
+  } catch (e) { homeSays(el("p", { class: "error" }, e.message)); }
+  finally {
+    mic.classList.remove("listening", "working"); $("dial-label").textContent = "";
+    ring.style.transition = "none"; ring.style.strokeDashoffset = "169.6";
+    setBusy(false);
+  }
+  if (r) talkBack(r);
+}
+mic.addEventListener("click", listen);
+
+const SUGGESTIONS = ["Turn off the kitchen lights", "Play some music in the living room", "Is the front door locked?",
+                     "Remember that my favourite playlist is Lo-fi Beats"];
+$("suggest").append(...SUGGESTIONS.map((s) => el("button", { type: "button", class: "btn", onclick: () => { say.value = s; say.focus(); } }, s)));
+
+/* ---------------- household ---------------- */
+async function refreshPeople() {
+  try {
+    const data = await api("GET", "/api/people");
+    state.people = data.people;
+    renderPeople();
+    if (state.selected && state.selected !== "guest") openPerson(state.selected, false);
+  } catch (e) { /* the page keeps working; the next action shows the error */ }
+}
+function renderPeople() {
+  const list = $("people"); list.replaceChildren();
+  list.append(el("li", {}, personButton("guest", "Anyone the home doesn't recognise", true)));
+  for (const p of state.people) {
+    const facts = [p.voice ? "Voice registered" : "No voice yet",
+                   `${p.preferences} preference${p.preferences === 1 ? "" : "s"}`,
+                   `${p.learned} learned plan${p.learned === 1 ? "" : "s"}`].join(", ");
+    list.append(el("li", {}, personButton(p.name, facts, false)));
+  }
+  const sel = $("typing-user"), current = sel.value;
+  sel.replaceChildren(el("option", { value: "guest" }, "Guest"), ...state.people.map((p) => el("option", { value: p.name }, p.name)));
+  sel.value = state.people.some((p) => p.name === current) ? current : "guest";
+}
+function personButton(name, facts, guest) {
+  return el("button", { type: "button", class: `person-btn${guest ? " guest" : ""}`, style: `--c:${colourOf(name)}`,
+                        "aria-expanded": String(state.selected === name), onclick: () => openPerson(name, true) },
+    el("span", { class: "tab" }), el("span", {}, el("span", { class: "name" }, label(name)), el("br"), el("span", { class: "facts" }, facts)));
+}
+
+async function openPerson(name, toggle) {
+  const ed = $("editor");
+  if (toggle && state.selected === name) { state.selected = null; ed.hidden = true; renderPeople(); return; }
+  state.selected = name; renderPeople();
+  ed.style.setProperty("--c", colourOf(name));
+  if (name === "guest") {
+    ed.replaceChildren(el("h3", {}, "Guest"),
+      el("p", {}, "Anyone whose voice isn't recognised, and anyone typing as Guest. Guests can use the home, but they can't unlock doors or open the garage, and nothing they say or accept is saved."),
+      el("p", { class: "sub" }, "To get a profile that learns, add a person above and record their voice."));
+    ed.hidden = false; return;
+  }
+  try {
+    const p = await api("GET", `/api/people/${encodeURIComponent(name)}`);
+    if (state.selected !== name) return;
+    ed.replaceChildren(...personEditor(p)); ed.hidden = false;
+  } catch (e) { ed.replaceChildren(el("p", { class: "msg bad" }, e.message)); ed.hidden = false; }
+}
+
+function personEditor(p) {
+  const enc = encodeURIComponent(p.name);
+  const voiceMsg = el("p", { class: "msg" });
+  const record = el("button", { type: "button", class: "btn primary", disabled: !state.voice }, p.voice ? "Record another sample" : "Record a voice sample");
+  record.addEventListener("click", async () => {
+    record.disabled = true; voiceMsg.classList.remove("bad");
+    voiceMsg.textContent = `Recording for ${state.seconds} seconds. Say a command the way you'd say it to the home.`;
+    try {
+      const r = await api("POST", `/api/people/${enc}/voice`);
+      voiceMsg.textContent = `Sample saved: ${p.name} now has ${r.samples} voice sample${r.samples === 1 ? "" : "s"}${r.samples < 3 ? ". Three or more works best." : "."}`;
+      refreshPeople();
+    } catch (e) { voiceMsg.textContent = e.message; voiceMsg.classList.add("bad"); }
+    finally { record.disabled = !state.voice; }
+  });
+  const fromPhone = state.phoneOn ? el("button", { type: "button", class: "btn", onclick: async () => {
+    voiceMsg.classList.remove("bad");
+    try {
+      const res = await fetch("/api/phone-voice/allow", { method: "POST",
+        headers: { "Content-Type": "application/json", "X-HomeLLaMA": "1" }, body: JSON.stringify({ user: p.name }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "That didn't work.");
+      voiceMsg.textContent = data.message;
+    } catch (e) { voiceMsg.textContent = e.message; voiceMsg.classList.add("bad"); }
+  } }, "Add voice from a phone") : null;
+  const voiceRow = el("div", { class: "row" }, record, fromPhone,
+    p.voice ? el("button", { type: "button", class: "link danger", onclick: async () => {
+      try { await api("DELETE", `/api/people/${enc}/voice`); refreshPeople(); }
+      catch (e) { voiceMsg.textContent = e.message; voiceMsg.classList.add("bad"); }
+    } }, "Remove voice") : null);
+
+  const fields = p.fields.map((f) => {
+    const id = `f-${f.key}`;
+    const input = el("input", { id, type: f.kind === "number" ? "number" : "text", value: f.value, placeholder: f.placeholder,
+                                min: f.min, max: f.max, step: f.kind === "number" ? "1" : null });
+    const msg = el("p", { class: "msg" });
+    let saved = f.value;
+    async function save() {
+      if (input.value.trim() === String(saved)) return;
+      try {
+        const r = await api("PUT", `/api/people/${enc}/fields/${f.key}`, { value: input.value });
+        saved = input.value.trim(); msg.classList.remove("bad"); msg.textContent = r.saved ? "Saved." : "Cleared.";
+        refreshPeople();
+      } catch (e) { msg.textContent = e.message; msg.classList.add("bad"); }
+    }
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); save(); } });
+    input.addEventListener("change", save);
+    return el("div", { class: `pref${f.kind === "text" ? " text" : ""}` },
+      el("label", { for: id }, f.label),
+      f.kind === "number" ? el("span", { class: "unit" }, input, f.unit) : input,
+      el("p", { class: "sub" }, f.hint), msg);
+  });
+
+  const otherMsg = el("p", { class: "msg" });
+  const otherInput = el("input", { type: "text", placeholder: "Add something to remember, then Enter", "aria-label": "Something to remember", maxlength: "200" });
+  otherInput.addEventListener("keydown", async (e) => {
+    if (e.key !== "Enter") return; e.preventDefault();
+    try { await api("POST", `/api/people/${enc}/preferences`, { text: otherInput.value }); refreshPeople(); }
+    catch (err) { otherMsg.textContent = err.message; otherMsg.classList.add("bad"); }
+  });
+  const others = el("ul", { class: "items" }, p.other.map((o) => el("li", {}, el("span", {}, o.text),
+    el("button", { type: "button", class: "link", onclick: async () => { await api("DELETE", `/api/people/${enc}/preferences/${o.n}`); refreshPeople(); } }, "Remove"))));
+
+  const learned = p.learned.length
+    ? el("ul", { class: "items" }, p.learned.map((l) => el("li", {},
+        el("span", {}, `"${l.command}"`, el("span", { class: "plan" }, l.plan)),
+        el("button", { type: "button", class: "link", onclick: async () => { await api("DELETE", `/api/people/${enc}/learned/${l.n}`); refreshPeople(); } }, "Forget"))))
+    : el("p", { class: "sub" }, "Nothing learned yet. Plans this person accepts show up here.");
+
+  const removeRow = el("div", { class: "row", style: "margin-top:22px" });
+  const askRemove = () => removeRow.replaceChildren(
+    el("span", { class: "hint" }, `Remove ${p.name}, their preferences, learned plans and voice?`),
+    el("button", { type: "button", class: "btn danger", onclick: async () => {
+      await api("DELETE", `/api/people/${enc}`); state.selected = null; $("editor").hidden = true; refreshPeople();
+    } }, `Remove ${p.name}`),
+    el("button", { type: "button", class: "btn", onclick: () => removeRow.replaceChildren(removeButton) }, "Keep"));
+  const removeButton = el("button", { type: "button", class: "link danger", onclick: askRemove }, `Remove ${p.name}`);
+  removeRow.append(removeButton);
+
+  return [
+    el("h3", {}, p.name),
+    el("p", {}, p.voice ? "Voice registered. Their spoken commands load this profile." : "No voice yet. Record three samples so the home knows it's them."),
+    voiceRow, voiceMsg,
+    el("h4", {}, "Preferences"), ...fields,
+    el("h4", {}, "Also remember"), others, otherInput, otherMsg,
+    el("h4", {}, "Learned plans"), learned,
+    removeRow,
+  ];
+}
+
+$("add-person").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = $("new-name").value.trim(), msg = $("add-msg");
+  if (!name) return;
+  try {
+    const r = await api("POST", "/api/people", { name });
+    $("new-name").value = ""; msg.classList.remove("bad"); msg.textContent = `Added ${r.name}. Record their voice next.`;
+    await refreshPeople(); openPerson(r.name, false);
+  } catch (err) { msg.textContent = err.message; msg.classList.add("bad"); }
+});
+
+/* ---------------- settings ---------------- */
+function renderSettings(s) {
+  state.voice = s.voice; state.voiceNote = s.voice_note; state.mode = s.mode;
+  if (s.voice) { state.seconds = s.seconds; state.threshold = s.threshold; }
+  $("mode").hidden = false;
+  $("mode").textContent = s.mode === "dry run" ? "Dry run" : "Controlling Home Assistant";
+  $("mode").title = s.mode === "dry run" ? "Nothing in the house is controlled. Start with --execute to control Home Assistant." : "";
+  mic.title = s.voice ? "Speak a command" : s.voice_note;
+  const body = $("settings-body"); body.replaceChildren();
+  body.append(el("p", { class: "sub" }, s.mode === "dry run"
+    ? "Dry run: plans are shown but nothing in the house is controlled. Start with --execute to control Home Assistant."
+    : "Plans you accept control Home Assistant."));
+  body.append(cloudSettings(s));
+  if (!s.voice) { body.append(el("p", { class: "msg bad" }, s.voice_note)); return; }
+  const hands = el("input", { type: "checkbox", id: "hands-free", checked: state.handsFree });
+  hands.addEventListener("change", () => {
+    state.handsFree = hands.checked;
+    try { localStorage.setItem("homellama.handsFree", hands.checked ? "on" : "off"); } catch { /* not saved */ }
+    if (!hands.checked && "speechSynthesis" in window) speechSynthesis.cancel();
+  });
+  body.append(el("div", { class: "setting toggle" }, el("label", { for: "hands-free" }, hands, " Talk back and listen for answers"),
+    el("p", { class: "sub" }, "After a spoken command, the home says the plan and listens for yes, no or a correction. Typed commands stay silent.")));
+  const slider = (key, text, min, max, step, value, fmt) => {
+    const out = el("output", {}, fmt(value));
+    const input = el("input", { type: "range", min, max, step, value, "aria-label": text });
+    const msg = el("p", { class: "msg" });
+    input.addEventListener("input", () => (out.textContent = fmt(input.value)));
+    input.addEventListener("change", async () => {
+      try { const r = await api("POST", "/api/settings", { [key]: Number(input.value) }); renderSettings(r); }
+      catch (e) { msg.textContent = e.message; msg.classList.add("bad"); }
+    });
+    return el("div", { class: "setting" }, el("label", {}, text, out), input, msg);
+  };
+  body.append(
+    slider("threshold", "Voice match needed", 0.1, 0.9, 0.05, s.threshold, (v) => Number(v).toFixed(2)),
+    el("p", { class: "sub" }, "How alike a voice must be to a registered one. Lower lets you in more easily; higher keeps strangers out."),
+    slider("seconds", "Recording length", 2, 10, 1, s.seconds, (v) => `${v} s`));
+}
+
+function cloudSettings(s) {
+  const msg = el("p", { class: "msg" });
+  const save = async (body) => {
+    try { renderSettings(await api("POST", "/api/settings", body)); }
+    catch (e) { msg.textContent = e.message; msg.classList.add("bad"); }
+  };
+  const pick = el("select", { "aria-label": "Cloud model" }, s.cloud_options.map((o) =>
+    el("option", { value: o.name, selected: o.name === s.cloud }, o.ready ? o.label : `${o.label} (no key yet)`)));
+  pick.addEventListener("change", () => save({ cloud: pick.value }));
+  const box = el("div", { class: "setting" }, el("label", {}, "Cloud help (PrivShield)"), pick,
+    el("p", { class: "sub" }, s.cloud_status), msg);
+  if (s.decoys) {
+    const out = el("output", {}, s.decoys);
+    const n = el("input", { type: "range", min: 2, max: 9, step: 1, value: s.decoys, "aria-label": "Made-up commands" });
+    n.addEventListener("input", () => (out.textContent = n.value));
+    n.addEventListener("change", () => save({ decoys: Number(n.value) }));
+    box.append(el("label", {}, "Made-up commands hiding yours", out), n);
+    const live = el("input", { type: "checkbox", id: "live-decoys", checked: s.live_decoys > 0 });
+    live.addEventListener("change", () => save({ live_decoys: live.checked ? 2 : 0 }));
+    box.append(el("div", { class: "toggle" }, el("label", { for: "live-decoys" }, live,
+      " The local model writes 2 of them fresh (a little slower; the rest come from a ready-made list)")));
+  }
+  return box;
+}
+
+/* ---------------- phone link (with --remote) ---------------- */
+let phoneLink = "";
+function showPhoneLink(r) {
+  state.phoneOn = !!r.on;
+  $("phones").hidden = !r.on;
+  if (!r.on) return;
+  phoneLink = r.link || "";
+  $("phone-qr").innerHTML = r.qr || "";          // an <svg> drawn by the Mac's own code (homellama/remote/qr.py)
+  $("phone-qr").hidden = !r.qr;
+  $("phone-link-text").textContent = phoneLink;
+  $("phone-copy").hidden = !phoneLink;
+  const note = $("phone-note");
+  note.textContent = r.note || "Anyone with this link can use the home, so show it only to your team.";
+  note.className = r.note ? "msg bad" : "msg";
+}
+async function loadPhoneLink(fresh) {
+  try { showPhoneLink(await api("GET", "/api/phone-link" + (fresh ? "?fresh=1" : ""))); } catch { /* try again later */ }
+}
+$("phone-check").addEventListener("click", () => loadPhoneLink(true));
+$("phone-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(phoneLink); $("phone-note").textContent = "Copied. Send it to your team privately."; }
+  catch { $("phone-note").textContent = "Couldn't copy here; select the link and copy it by hand."; }
+});
+$("phone-new").addEventListener("click", async () => {
+  if (!confirm("Make a new link? Phones that used the old one will need the new link or QR code.")) return;
+  try {
+    const res = await fetch("/api/phone-link/new", { method: "POST", headers: { "X-HomeLLaMA": "1" } });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Couldn't make a new link.");
+    showPhoneLink(data);
+    $("phone-note").textContent = "New link made. The old one no longer works.";
+  } catch (e) { $("phone-note").textContent = e.message; $("phone-note").className = "msg bad"; }
+});
+loadPhoneLink(false);
+setInterval(() => loadPhoneLink(false), 60000);
+
+/* ---------------- start ---------------- */
+async function boot() {
+  let st;
+  try { st = await api("GET", "/api/status"); }
+  catch { $("status-text").textContent = "Can't reach the assistant. Is it running in the terminal?"; $("lamp").className = "lamp error"; return setTimeout(boot, 2000); }
+  $("status-text").textContent = st.message;
+  $("lamp").className = `lamp ${st.ready ? "ready" : st.error ? "error" : "loading"}`;
+  if (!st.ready) return st.error ? null : setTimeout(boot, 1000);
+  state.ready = true;
+  renderSettings(await api("GET", "/api/settings"));
+  await refreshPeople();
+  setBusy(false);
+  say.focus();
+}
+boot();
+</script>
+</body>
+</html>

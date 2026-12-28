@@ -1,0 +1,10 @@
+# HomeLLaMA Module 5 (InteractionManager) -- dependencies
+#
+# Runtime: NONE. The module is pure Python standard library
+# (dataclasses, enum, typing.Protocol, hashlib, json, ...).  The heavy
+# lifting (SLM inference, cloud calls, device APIs) happens in the
+# modules that implement the four interfaces -- see
+# interaction_manager/interfaces.py.
+#
+# Development / testing only:
+pytest>=7.0

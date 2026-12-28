@@ -1,0 +1,15 @@
+# HomeLLaMA Module 1 -- what NOT to commit
+
+# multi-hundred-MB model weights (download with scripts/download_models.py)
+models/*
+!models/.gitkeep
+
+# user voiceprint databases (privacy: embeddings are personal data)
+voice_data/
+
+# generated artifacts
+voice_recognition_single.py
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/

@@ -1,0 +1,567 @@
+{
+  "name": "Demo home (uses Home Assistant's demo device ids)",
+  "domains": {
+    "light": {
+      "turn_on": {
+        "service": "light.turn_on"
+      },
+      "turn_off": {
+        "service": "light.turn_off"
+      },
+      "set_brightness": {
+        "service": "light.turn_on",
+        "field": "brightness_pct",
+        "min": 1,
+        "max": 100,
+        "unit": "%"
+      },
+      "get_state": {}
+    },
+    "cover": {
+      "open": {
+        "service": "cover.open_cover"
+      },
+      "close": {
+        "service": "cover.close_cover"
+      },
+      "set_position": {
+        "service": "cover.set_cover_position",
+        "field": "position",
+        "min": 0,
+        "max": 100,
+        "unit": "% open"
+      },
+      "get_state": {}
+    },
+    "climate": {
+      "turn_on": {
+        "service": "climate.turn_on"
+      },
+      "turn_off": {
+        "service": "climate.turn_off"
+      },
+      "set_temperature": {
+        "service": "climate.set_temperature",
+        "field": "temperature",
+        "min": 16,
+        "max": 30,
+        "unit": "°C"
+      },
+      "set_mode": {
+        "service": "climate.set_hvac_mode",
+        "field": "hvac_mode",
+        "choices": [
+          "cool",
+          "heat",
+          "dry",
+          "fan_only",
+          "auto",
+          "off"
+        ]
+      },
+      "get_state": {}
+    },
+    "fan": {
+      "turn_on": {
+        "service": "fan.turn_on"
+      },
+      "turn_off": {
+        "service": "fan.turn_off"
+      },
+      "set_speed": {
+        "service": "fan.set_percentage",
+        "field": "percentage",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "get_state": {}
+    },
+    "media_player": {
+      "turn_on": {
+        "service": "media_player.turn_on"
+      },
+      "turn_off": {
+        "service": "media_player.turn_off"
+      },
+      "play": {
+        "service": "media_player.media_play"
+      },
+      "pause": {
+        "service": "media_player.media_pause"
+      },
+      "set_volume": {
+        "service": "media_player.volume_set",
+        "field": "volume_level",
+        "min": 0,
+        "max": 100,
+        "unit": "%",
+        "scale": 0.01
+      },
+      "get_state": {},
+      "play_playlist": {
+        "service": "media_player.play_media",
+        "field": "media_content_id",
+        "text": true,
+        "extra": {
+          "media_content_type": "playlist"
+        }
+      }
+    },
+    "lock": {
+      "lock": {
+        "service": "lock.lock"
+      },
+      "unlock": {
+        "service": "lock.unlock"
+      },
+      "get_state": {}
+    },
+    "humidifier": {
+      "turn_on": {
+        "service": "humidifier.turn_on"
+      },
+      "turn_off": {
+        "service": "humidifier.turn_off"
+      },
+      "set_humidity": {
+        "service": "humidifier.set_humidity",
+        "field": "humidity",
+        "min": 30,
+        "max": 80,
+        "unit": "%"
+      },
+      "get_state": {}
+    }
+  },
+  "devices": [
+    {
+      "id": "light.bed_light",
+      "name": "Bed light",
+      "room": "bedroom",
+      "domain": "light",
+      "categories": [
+        "smart light",
+        "smart bulb",
+        "smart lighting system",
+        "smart lighting strip",
+        "smart dimmer",
+        "smart switch",
+        "smart wall switch"
+      ],
+      "aliases": [
+        "light",
+        "lights",
+        "lamp",
+        "lamps",
+        "lighting",
+        "bed light",
+        "bedroom light"
+      ],
+      "demo_state": "off"
+    },
+    {
+      "id": "light.ceiling_lights",
+      "name": "Living room ceiling lights",
+      "room": "living room",
+      "domain": "light",
+      "categories": [
+        "smart light",
+        "smart bulb",
+        "smart lighting system",
+        "smart lighting strip",
+        "smart dimmer",
+        "smart switch",
+        "smart wall switch"
+      ],
+      "aliases": [
+        "light",
+        "lights",
+        "lighting",
+        "ceiling light",
+        "ceiling lights"
+      ],
+      "demo_state": "on, brightness 71%"
+    },
+    {
+      "id": "light.living_room_rgbww_lights",
+      "name": "Living room lamp",
+      "room": "living room",
+      "domain": "light",
+      "categories": [
+        "smart light",
+        "smart bulb",
+        "smart lighting system",
+        "smart lighting strip",
+        "smart dimmer",
+        "smart switch",
+        "smart wall switch"
+      ],
+      "aliases": [
+        "light",
+        "lights",
+        "lamp",
+        "lamps",
+        "lighting"
+      ],
+      "demo_state": "on, brightness 71%"
+    },
+    {
+      "id": "light.kitchen_lights",
+      "name": "Kitchen lights",
+      "room": "kitchen",
+      "domain": "light",
+      "categories": [
+        "smart light",
+        "smart bulb",
+        "smart lighting system",
+        "smart lighting strip",
+        "smart dimmer",
+        "smart switch",
+        "smart wall switch"
+      ],
+      "aliases": [
+        "light",
+        "lights",
+        "lighting"
+      ],
+      "demo_state": "on, brightness 71%"
+    },
+    {
+      "id": "light.office_rgbw_lights",
+      "name": "Office lights",
+      "room": "office",
+      "domain": "light",
+      "categories": [
+        "smart light",
+        "smart bulb",
+        "smart lighting system",
+        "smart lighting strip",
+        "smart dimmer",
+        "smart switch",
+        "smart wall switch"
+      ],
+      "aliases": [
+        "light",
+        "lights",
+        "lighting",
+        "desk lamp"
+      ],
+      "demo_state": "on, brightness 71%"
+    },
+    {
+      "id": "light.entrance_color_white_lights",
+      "name": "Entrance lights (outdoor)",
+      "room": "entrance",
+      "domain": "light",
+      "categories": [
+        "smart light",
+        "smart outdoor lighting",
+        "smart lighting system",
+        "smart bulb"
+      ],
+      "aliases": [
+        "light",
+        "lights",
+        "lighting",
+        "porch",
+        "outdoor",
+        "outside",
+        "entrance"
+      ],
+      "demo_state": "on, brightness 71%"
+    },
+    {
+      "id": "cover.living_room_window",
+      "name": "Living room blinds",
+      "room": "living room",
+      "domain": "cover",
+      "categories": [
+        "smart blinds",
+        "smart curtain",
+        "smart window"
+      ],
+      "aliases": [
+        "blind",
+        "blinds",
+        "curtain",
+        "curtains",
+        "shade",
+        "shades",
+        "window",
+        "windows"
+      ],
+      "demo_state": "open, 70% open"
+    },
+    {
+      "id": "cover.kitchen_window",
+      "name": "Kitchen blinds",
+      "room": "kitchen",
+      "domain": "cover",
+      "actions": [
+        "open",
+        "close",
+        "get_state"
+      ],
+      "categories": [
+        "smart blinds",
+        "smart curtain",
+        "smart window"
+      ],
+      "aliases": [
+        "blind",
+        "blinds",
+        "curtain",
+        "curtains",
+        "shade",
+        "shades",
+        "window",
+        "windows"
+      ],
+      "demo_state": "closed"
+    },
+    {
+      "id": "cover.garage_door",
+      "name": "Garage door",
+      "room": "garage",
+      "domain": "cover",
+      "actions": [
+        "open",
+        "close",
+        "get_state"
+      ],
+      "confirm": [
+        "open",
+        "close"
+      ],
+      "categories": [
+        "smart garage door opener"
+      ],
+      "aliases": [
+        "garage",
+        "garage door"
+      ],
+      "demo_state": "closed",
+      "guest_blocked": [
+        "open"
+      ]
+    },
+    {
+      "id": "climate.hvac",
+      "name": "AC / heating",
+      "room": "whole home",
+      "domain": "climate",
+      "categories": [
+        "smart climate control",
+        "smart thermostat",
+        "smart heater",
+        "smart ventilation system",
+        "smart temperature sensor"
+      ],
+      "aliases": [
+        "ac",
+        "a/c",
+        "air conditioner",
+        "air conditioning",
+        "aircon",
+        "heating",
+        "heater",
+        "thermostat",
+        "temperature",
+        "degrees",
+        "warmer",
+        "cooler",
+        "hot",
+        "cold",
+        "warm",
+        "cool"
+      ],
+      "demo_state": "cool, set to 21°C, room 22°C"
+    },
+    {
+      "id": "fan.living_room_fan",
+      "name": "Living room fan",
+      "room": "living room",
+      "domain": "fan",
+      "categories": [
+        "smart fan"
+      ],
+      "aliases": [
+        "fan",
+        "fans"
+      ],
+      "demo_state": "off"
+    },
+    {
+      "id": "media_player.living_room",
+      "name": "Living room speaker",
+      "room": "living room",
+      "domain": "media_player",
+      "categories": [
+        "smart speaker",
+        "smart sound system"
+      ],
+      "aliases": [
+        "speaker",
+        "speakers",
+        "music",
+        "song",
+        "songs",
+        "playlist",
+        "volume",
+        "audio"
+      ],
+      "demo_state": "playing, volume 100%",
+      "actions": [
+        "turn_on",
+        "turn_off",
+        "play",
+        "pause",
+        "set_volume",
+        "play_playlist",
+        "get_state"
+      ]
+    },
+    {
+      "id": "media_player.lounge_room",
+      "name": "TV",
+      "room": "living room",
+      "domain": "media_player",
+      "actions": [
+        "turn_on",
+        "turn_off",
+        "play",
+        "pause",
+        "get_state"
+      ],
+      "categories": [
+        "smart tv",
+        "smart display"
+      ],
+      "aliases": [
+        "tv",
+        "television",
+        "movie",
+        "movies",
+        "netflix",
+        "show"
+      ],
+      "demo_state": "playing"
+    },
+    {
+      "id": "media_player.kitchen",
+      "name": "Kitchen speaker",
+      "room": "kitchen",
+      "domain": "media_player",
+      "categories": [
+        "smart speaker",
+        "smart sound system"
+      ],
+      "aliases": [
+        "speaker",
+        "speakers",
+        "music",
+        "song",
+        "songs",
+        "playlist",
+        "volume",
+        "audio"
+      ],
+      "demo_state": "playing, volume 100%",
+      "actions": [
+        "turn_on",
+        "turn_off",
+        "play",
+        "pause",
+        "set_volume",
+        "get_state"
+      ]
+    },
+    {
+      "id": "lock.front_door",
+      "name": "Front door lock",
+      "room": "front door",
+      "domain": "lock",
+      "confirm": [
+        "unlock"
+      ],
+      "categories": [
+        "smart lock",
+        "smart door sensor",
+        "smart alarm system"
+      ],
+      "aliases": [
+        "lock",
+        "locked",
+        "unlock",
+        "door",
+        "doors",
+        "front door"
+      ],
+      "demo_state": "locked",
+      "guest_blocked": [
+        "unlock"
+      ]
+    },
+    {
+      "id": "lock.kitchen_door",
+      "name": "Back door lock",
+      "room": "kitchen",
+      "domain": "lock",
+      "confirm": [
+        "unlock"
+      ],
+      "categories": [
+        "smart lock",
+        "smart door sensor",
+        "smart alarm system"
+      ],
+      "aliases": [
+        "lock",
+        "locked",
+        "unlock",
+        "door",
+        "doors",
+        "back door"
+      ],
+      "demo_state": "unlocked",
+      "guest_blocked": [
+        "unlock"
+      ]
+    },
+    {
+      "id": "humidifier.dehumidifier",
+      "name": "Dehumidifier",
+      "room": "whole home",
+      "domain": "humidifier",
+      "categories": [
+        "smart dehumidifier",
+        "smart humidity sensor"
+      ],
+      "aliases": [
+        "dehumidifier",
+        "humidity",
+        "humid",
+        "damp",
+        "moisture"
+      ],
+      "demo_state": "on, target humidity 54%, room humidity 59%"
+    },
+    {
+      "id": "humidifier.humidifier",
+      "name": "Bedroom humidifier",
+      "room": "bedroom",
+      "domain": "humidifier",
+      "categories": [
+        "smart humidifier",
+        "smart humidity sensor"
+      ],
+      "aliases": [
+        "humidifier",
+        "humidity",
+        "dry air"
+      ],
+      "demo_state": "on, target humidity 65%, room humidity 45%"
+    }
+  ]
+}

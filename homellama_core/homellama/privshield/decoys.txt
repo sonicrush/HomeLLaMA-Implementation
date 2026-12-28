@@ -1,0 +1,1002 @@
+# PrivShield's made-up commands (Module 6). One per line; lines starting with # are ignored.
+# They hide the real command in the cloud query. Add your own freely.
+Dim the dining room lights to 10 percent
+Turn on the basement lights
+Set the den AC to 26 degrees
+Turn off the heater in the office
+Turn off the TV in the guest room
+Switch the dining room lights to candle light
+Set up the dining room for cleaning
+Set up the basement for reading
+Set the library AC to 25 degrees
+Water the flower beds for 20 minutes
+Open the sunroom blinds halfway
+Turn off the dehumidifier in the bedroom
+Turn off the kitchen lights
+Play lo-fi music in the guest room
+Set the nursery fan to low speed
+Set the kids' room lights to 80 percent
+Set up the living room for guests
+Warm up the car in the garage
+Set the bathroom lights to 20 percent
+Set the library lights to 70 percent
+Switch the downstairs bathroom lights to pink
+Turn off the TV in the master bedroom
+Play lo-fi music in the laundry room
+Turn off the TV in the kids' room
+Turn on the laundry room light
+Set the laundry room speaker volume to 25 percent
+Lock everything for the night
+Set up the library for guests
+Make the guest room cozy for dinner
+Set the thermostat to 23 degrees
+Turn the music down in the office
+Open the playroom blinds halfway
+Make the office lights warmer
+Switch the bathroom lights to soft blue
+Switch the bathroom lights to cool white
+Open the laundry room blinds
+Dim the office lights to 25 percent
+Turn on the porch lights until midnight
+Turn on the night light in the nursery
+Switch the laundry room lights to daylight
+Turn on the fan in the dining room
+Open the master bedroom blinds halfway
+Play piano music in the office
+Turn on the fan in the basement
+Set the thermostat to 20 degrees
+Set the kitchen speaker volume to 30 percent
+Open the attic vent
+Make the playroom a little cooler
+Make the den a little cooler
+Make the attic lights a bit brighter
+Open the playroom blinds
+Feed the cat at six
+Open the den blinds
+Water the front lawn for 15 minutes
+Switch the den lights to candle light
+Get the bedroom ready for cleaning
+Make the upstairs hallway a little cooler
+Turn the music down in the bathroom
+Turn off the den lights
+Set the library speaker volume to 10 percent
+Check that the front door is locked and turn on the porch light
+Turn on the humidifier in the library
+Turn everything off in the basement
+Turn off the guest room lights
+Set the playroom AC to 26 degrees
+Make the basement lights a bit brighter
+Make the home gym lights warmer
+Turn on the humidifier in the living room
+Make the kitchen cozy for gaming
+Turn off the dehumidifier in the hallway
+Turn on the heating in the bedroom
+Set the kitchen AC to 22 degrees
+Turn on the air purifier in the attic
+Turn on the heating in the dining room
+Set up the guest room for gaming
+Turn on the fan in the kids' room
+Open the downstairs bathroom blinds halfway
+Make the office lights a bit brighter
+Set a gentle wake-up light in the bedroom for 7 o'clock
+Get the study ready for a movie
+Water the front garden for 5 minutes
+Set the library speaker volume to 50 percent
+Set the downstairs bathroom AC to 21 degrees
+Run the robot mower in the backyard
+Set the sunroom AC to 27 degrees
+Set a gentle wake-up light in the kids room for 6 o'clock
+Set the thermostat to 27 degrees
+Play lo-fi music in the attic
+Get the master bedroom ready for a nap
+Set up the kids' room for cleaning
+Open the living room blinds halfway
+Open the home gym blinds halfway
+Turn off the dehumidifier in the guest room
+Water the flower beds for 10 minutes
+Switch the playroom lights to candle light
+Make the sunroom lights warmer
+Play piano music in the guest room
+Turn on the coffee machine and open the kitchen blinds
+Get the attic ready for reading
+Make the master bedroom cozy for reading
+Turn on the fan in the upstairs hallway
+Turn on the air purifier in the kitchen
+Dim the library lights to 40 percent
+Make the basement cozy for yoga
+Set the attic speaker volume to 10 percent
+Turn on the sunroom lights
+Get the library ready for meditation
+Turn on the aquarium light
+Turn everything off in the attic
+Play nature sounds music in the bathroom
+Start the dishwasher after dinner
+Pause the music in the guest room
+Open the home gym blinds
+Make the master bedroom a little cooler
+Close the skylight, it might rain
+Set the hallway fan to low speed
+Turn on the pool pump for an hour
+Turn off the dehumidifier in the office
+Dim the upstairs hallway lights to 50 percent
+Start a quiet cleaning mode while I'm out
+Turn on the fan in the living room
+Play lo-fi music in the basement
+Start the robot vacuum in the sunroom
+Switch the AC to heat mode
+Set the bedroom lights to 25 percent
+Set the playroom AC to 27 degrees
+Set the study fan to low speed
+Open the kitchen blinds halfway
+Play classical music in the dining room
+Set the dining room AC to 23 degrees
+Start the dryer for 40 minutes
+Play ambient music in the library
+Turn off the dehumidifier in the library
+Turn on the night light in the hallway
+Get the dining room ready for a nap
+Set the master bedroom speaker volume to 10 percent
+Turn on the kitchen lights
+Start the robot vacuum in the kids' room
+Switch the library lights to daylight
+Set the living room speaker volume to 60 percent
+Turn on the heating in the upstairs hallway
+Lock the side gate
+Start the kettle for tea
+Set the dining room speaker volume to 50 percent
+Dim the hallway lights to 30 percent
+Set the dining room lights to 20 percent
+Start the robot vacuum in the living room
+Close all the blinds upstairs
+Set the office AC to 27 degrees
+Set up the master bedroom for a movie
+Turn on the fan in the nursery
+Switch the kitchen lights to green
+Turn on the TV in the living room
+Play pop music in the master bedroom
+Turn the music down in the kitchen
+Set up the guest room for meditation
+Make the den cozy for yoga
+Close the kids' room curtains
+Get the attic ready for breakfast
+Turn on the sprinklers in the vegetable patch
+Turn on the heating in the study
+Water the front lawn for 5 minutes
+Close the curtains in the home gym
+Switch the dining room lights to pink
+Set the kitchen lights to 60 percent
+Turn on the humidifier in the den
+Set the guest room AC to 20 degrees
+Make the office cozy for reading
+Play rock music in the upstairs hallway
+Turn everything off in the sunroom
+Make the downstairs bathroom a little cooler
+Set the laundry room AC to 18 degrees
+Make the kitchen lights warmer
+Pause the music in the bedroom
+Lock the basement door
+Play nature sounds music in the kitchen
+Set a gentle wake-up light in the kids room for 7 o'clock
+Turn the music down in the living room
+Open the bathroom blinds halfway
+Make the library cozy for reading
+Play rock music in the attic
+Turn on the heating in the sunroom
+Get the basement ready for dinner
+Set the master bedroom speaker volume to 50 percent
+Make the library lights a bit brighter
+Water the flower beds for 15 minutes
+Set up the living room for cleaning
+Switch the master bedroom lights to cool white
+Preheat the oven to 160 degrees
+Set the bathroom speaker volume to 40 percent
+Turn on the bathroom lights
+Set the office AC to 20 degrees
+Get the master bedroom ready for a video call
+Open the nursery blinds
+Turn off the bathroom lights
+Get the hallway ready for a nap
+Set the library lights to 90 percent
+Switch the hallway lights to amber
+Set the kitchen AC to 19 degrees
+Set a gentle wake-up light in the bedroom for 8 o'clock
+Turn on the fan in the downstairs bathroom
+Turn on the heating in the guest room
+Get the kids' room ready for homework
+Dim the living room lights to 30 percent
+Dim the bedroom lights to 40 percent
+Turn everything off in the nursery
+Make the home gym cozy for meditation
+Turn on the living room lights
+Switch the living room lights to green
+Make the study lights a bit brighter
+Dim the office lights to 10 percent
+Dim the laundry room lights to 30 percent
+Set the basement dehumidifier to fifty percent
+Set up the home gym for guests
+Set the home gym AC to 21 degrees
+Turn on the humidifier in the upstairs hallway
+Make the upstairs hallway cozy for a workout
+Open the living room blinds
+Turn on the humidifier in the home gym
+Dim the guest room lights to 40 percent
+Set the playroom AC to 22 degrees
+Turn on the TV in the bedroom
+Switch the den lights to warm white
+Turn off the dehumidifier in the kids' room
+Pause the music in the downstairs bathroom
+Set the study speaker volume to 50 percent
+Set the upstairs hallway AC to 23 degrees
+Turn on the humidifier in the study
+Set the guest room fan to low speed
+Make the playroom cozy for meditation
+Open the office blinds
+Set the nursery speaker volume to 20 percent
+Make the sunroom cozy for a movie
+Switch the bathroom lights to green
+Turn off the hallway lights
+Get the attic ready for gaming
+Set the hallway lights to ten percent for the night
+Turn on the air purifier in the living room
+Turn off the dehumidifier in the upstairs hallway
+Play acoustic music in the bedroom
+Close the downstairs bathroom curtains
+Set the attic speaker volume to 60 percent
+Play upbeat music in the laundry room
+Set up the hallway for studying
+Turn the music down in the laundry room
+Get the hallway ready for gaming
+Set the thermostat to 25 degrees
+Get the sunroom ready for gaming
+Turn on the fan in the hallway
+Turn on the pool area lights until midnight
+Turn on the humidifier in the guest room
+Set the office speaker volume to 10 percent
+Turn on the hot tub
+Close the pet door for the night
+Preheat the oven to 190 degrees
+Get the attic ready for a workout
+Set up the bedroom for a video call
+Play rock music in the bathroom
+Switch the kids' room lights to warm white
+Start the dryer for 45 minutes
+Start the ceiling fan in the den on medium
+Set the laundry room speaker volume to 50 percent
+Set the attic AC to 22 degrees
+Switch the library lights to amber
+Play nature sounds music in the laundry room
+Set up the bedroom for dinner
+Get the study ready for breakfast
+Set the home gym fan to low speed
+Preheat the oven to 180 degrees
+Start the dryer for 60 minutes
+Make the nursery lights warmer
+Make the den lights a bit brighter
+Switch the doorbell to silent
+Close the basement curtains
+Set the master bedroom AC to 20 degrees
+Set the thermostat to 26 degrees
+Set the dining room lights to 90 percent
+Set the playroom speaker volume to 10 percent
+Close the den curtains
+Set the kitchen speaker volume to 10 percent
+Turn on the den lights
+Make the dining room cozy for a nap
+Set the kids' room speaker volume to 20 percent
+Set the sunroom speaker volume to 60 percent
+Turn on the air purifier in the study
+Make the hallway a little cooler
+Get the guest room ready for homework
+Play upbeat music in the nursery
+Play rock music in the bedroom
+Turn the music down in the library
+Get the hallway ready for meditation
+Make the playroom lights a bit brighter
+Set the attic speaker volume to 40 percent
+Make the study lights warmer
+Make the basement cozy for guests
+Dim the den lights to 25 percent
+Set the attic lights to 30 percent
+Pause the robot vacuum
+Set the kids' room speaker volume to 60 percent
+Water the front garden for 10 minutes
+Turn on the fan in the sunroom
+Play chill music in the library
+Set the sunroom lights to 25 percent
+Dim the home gym lights to 10 percent
+Check that the patio door is locked and turn on the porch light
+Turn on the heating in the den
+Turn on the bathroom mirror light
+Set the kids' room fan to low speed
+Turn on the humidifier in the sunroom
+Set the playroom lights to bright
+Set up the kids' room for dinner
+Start the bread maker on the basic setting
+Turn on the bedroom lights
+Get the bedroom ready for yoga
+Set the thermostat to 24 degrees
+Start the robot vacuum in the attic
+Start the robot vacuum in the bedroom
+Switch the study lights to pink
+Turn off the bedroom lights
+Set the bathroom lights to 80 percent
+Open the bedroom blinds halfway
+Set the kids' room speaker volume to 50 percent
+Set up the bathroom for a movie
+Set up the playroom for a video call
+Set the upstairs hallway AC to 24 degrees
+Set the laundry room speaker volume to 20 percent
+Set the basement lights to 100 percent
+Start the robot vacuum in the hallway
+Set the attic AC to 18 degrees
+Set up the bathroom for homework
+Turn on the fan in the home gym
+Turn on the driveway lights until midnight
+Set up the living room for breakfast
+Set the master bedroom AC to 23 degrees
+Play pop music in the home gym
+Dim the kitchen lights to 20 percent
+Play pop music in the library
+Dim the bathroom lights to 10 percent
+Open the basement blinds
+Make the library lights warmer
+Set up the hallway for homework
+Turn off the kids' room lights
+Switch the bedroom lights to daylight
+Pause the music in the upstairs hallway
+Turn on the heating in the playroom
+Switch on the hallway fan
+Turn on the backyard lights until midnight
+Start the robot vacuum in the downstairs bathroom
+Make the nursery a little cooler
+Dim the den lights to 10 percent
+Make the sunroom a little cooler
+Lower the blinds on the west side
+Set the study speaker volume to 10 percent
+Set the office AC to 26 degrees
+Start the washing machine on the heavy cycle
+Turn the music down in the study
+Set the bedroom lights to 20 percent
+Turn the music down in the dining room
+Set up the attic for a video call
+Play classical music in the attic
+Pause the music in the bathroom
+Pause the music in the sunroom
+Turn on the air purifier in the sunroom
+Switch the master bedroom lights to pink
+Set the dining room fan to low speed
+Start the washing machine on the delicate cycle
+Set the office speaker volume to 30 percent
+Turn off the TV in the playroom
+Turn on the heating in the library
+Switch the office lights to soft blue
+Turn everything off in the hallway
+Dim the attic lights to 50 percent
+Set the nursery speaker volume to 30 percent
+Set the living room AC to 24 degrees
+Set the kitchen fan to low speed
+Get the kitchen ready for gaming
+Set the bathroom speaker volume to 30 percent
+Turn everything off in the guest room
+Get the study ready for meditation
+Set the sunroom speaker volume to 25 percent
+Make the basement cozy for a video call
+Turn on the sprinklers in the back garden
+Turn the porch light on for a delivery
+Start the robot vacuum in the library
+Turn the music down in the bedroom
+Set the guest room AC to 25 degrees
+Get the bathroom ready for guests
+Start the washer when electricity is cheapest
+Set the guest room lights to 40 percent
+Make the playroom lights warmer
+Dim the laundry room lights to 25 percent
+Pause the music in the master bedroom
+Play podcast music in the office
+Get the sunroom ready for a video call
+Dim the den lights to 30 percent
+Turn on the air purifier in the office
+Turn off the nursery lights
+Open the library blinds halfway
+Turn everything off in the living room
+Set the study AC to 26 degrees
+Turn on the towel warmer
+Set the library AC to 27 degrees
+Check that the basement door is locked and turn on the porch light
+Turn off the living room lights
+Make the downstairs bathroom lights a bit brighter
+Set the laundry room AC to 19 degrees
+Turn the kids room lights to green
+Lock the garage door
+Switch the TV to the news channel
+Set the bedroom lights to 70 percent
+Set the kitchen lights to 20 percent
+Turn off the irrigation for today
+Switch the basement lights to cool white
+Set the library lights to 80 percent
+Make the master bedroom cozy for homework
+Set up the bathroom for studying
+Set the bathroom lights to 25 percent
+Open the front gate for guests
+Set the sunroom AC to 23 degrees
+Set up the living room for dinner
+Dim the basement lights to 30 percent
+Set the dining room AC to 20 degrees
+Turn on the air purifier in the downstairs bathroom
+Make the upstairs hallway cozy for gaming
+Set the study AC to 19 degrees
+Play rock music in the sunroom
+Set the sunroom lights to 50 percent
+Set the downstairs bathroom fan to low speed
+Turn on the fan in the den
+Play podcast music in the attic
+Set up the library for cleaning
+Set up the playroom for a workout
+Set up the downstairs bathroom for meditation
+Play podcast music in the downstairs bathroom
+Water the back garden for 15 minutes
+Make the upstairs hallway lights a bit brighter
+Set the laundry room speaker volume to 40 percent
+Get the upstairs hallway ready for meditation
+Switch the nursery lights to cool white
+Get the playroom ready for studying
+Start the washing machine on the cotton cycle
+Play classical music in the hallway
+Turn off the master bedroom lights
+Dim everything for movie night
+Make the study cozy for breakfast
+Turn off the dehumidifier in the downstairs bathroom
+Get the basement ready for guests
+Switch the kitchen lights to soft blue
+Get the laundry room ready for cleaning
+Pause the music in the study
+Make the sunroom cozy for yoga
+Turn everything off in the bathroom
+Turn on the air purifier in the library
+Make the office cozy for studying
+Make the upstairs hallway cozy for breakfast
+Get the dining room ready for yoga
+Open the office blinds halfway
+Turn the music down in the attic
+Open the bathroom blinds
+Set the thermostat to 18 degrees
+Make the nursery cozy for yoga
+Turn the gym speakers up
+Set the laundry room lights to 40 percent
+Dim the hallway lights to 20 percent
+Get the nursery ready for a video call
+Play Arabic music in the den
+Set up the kids' room for yoga
+Set up the playroom for breakfast
+Turn the music down in the upstairs hallway
+Close the home gym curtains
+Make the basement cozy for gaming
+Switch the study lights to cool white
+Set up the living room for homework
+Turn off the TV in the basement
+Pause the music in the kids' room
+Turn on the upstairs hallway lights
+Switch the living room lights to warm white
+Set the laundry room AC to 22 degrees
+Turn off the upstairs hallway lights
+Set the upstairs hallway lights to 70 percent
+Turn on the fan in the master bedroom
+Set the bathroom lights to 10 percent
+Set the attic AC to 24 degrees
+Set up the hallway for a video call
+Make the guest room lights a bit brighter
+Turn off the TV in the bedroom
+Run the dishwasher on eco
+Turn on the night light in the bedroom
+Turn on the humidifier in the laundry room
+Make the hallway lights a bit brighter
+Make the guest room cozy for breakfast
+Start the morning routine
+Turn on the heating in the bathroom
+Set the playroom AC to 25 degrees
+Get the study ready for a workout
+Open the garage for the car
+Turn on the balcony lights until midnight
+Set the laundry room AC to 23 degrees
+Set the basement AC to 20 degrees
+Turn on the fan in the study
+Make the living room cozy for gaming
+Close the sunroom curtains
+Set the playroom speaker volume to 60 percent
+Turn on the playroom lights
+Set up the downstairs bathroom for yoga
+Dim the playroom lights to 30 percent
+Turn the outdoor speakers off
+Turn on the air purifier in the home gym
+Play Arabic music in the downstairs bathroom
+Set the laundry room lights to 60 percent
+Turn on the fan in the kitchen
+Make the bathroom lights a bit brighter
+Make the den cozy for homework
+Turn on the sprinklers in the front lawn
+Open the bedroom blinds
+Water the vegetable patch for 20 minutes
+Set the hallway speaker volume to 20 percent
+Dim the attic lights to 40 percent
+Turn on the reading lamp by the sofa
+Get the guest room ready for gaming
+Make the master bedroom cozy for a video call
+Turn everything off in the kids' room
+Make the laundry room cozy for studying
+Turn on the desk lamp in the study
+Set the dining room speaker volume to 25 percent
+Turn on the nursery lights
+Set up the bedroom for gaming
+Turn off the patio lights
+Set the master bedroom AC to 18 degrees
+Set the bathroom AC to 23 degrees
+Turn on the attic lights
+Set the attic lights to 20 percent
+Switch the AC to dry mode
+Set the hallway speaker volume to 60 percent
+Turn on the heating in the laundry room
+Turn on the heating in the office
+Set the laundry room fan to low speed
+Make the downstairs bathroom cozy for meditation
+Water the front lawn for 10 minutes
+Turn on the heating in the nursery
+Open the kids' room blinds halfway
+Make the bathroom lights warmer
+Make the living room lights warmer
+Turn on the humidifier in the attic
+Preheat the oven to 170 degrees
+Water the backyard for 10 minutes
+Set the attic fan to low speed
+Make the dining room lights a bit brighter
+Switch the study lights to candle light
+Get the upstairs hallway ready for studying
+Turn on the sprinklers in the flower beds
+Make the den lights warmer
+Set the bathroom AC to 21 degrees
+Turn on the electric fireplace
+Run the air purifier on high for an hour
+Switch the kitchen lights to pink
+Switch the basement lights to soft blue
+Turn the music down in the sunroom
+Turn everything off in the master bedroom
+Turn on the fan in the laundry room
+Set up the basement for dinner
+Set the master bedroom speaker volume to 30 percent
+Turn on the guest room lights
+Make the office a little cooler
+Turn on the humidifier in the hallway
+Pause the music in the office
+Switch the home gym lights to warm white
+Turn on the heating in the home gym
+Dim the dining room lights to 30 percent
+Turn the dining room lights to candle light
+Turn on the heating in the living room
+Turn on the air purifier in the playroom
+Play white noise in the nursery
+Set the downstairs bathroom lights to 60 percent
+Switch the AC to auto mode
+Set the bathroom fan to low speed
+Turn off the dehumidifier in the home gym
+Open the nursery blinds halfway
+Close all the blinds downstairs
+Turn on the porch fan
+Lock the back door
+Turn on the terrace lights until midnight
+Pause the music in the home gym
+Make the guest room cozy for homework
+Set the office AC to 24 degrees
+Turn on the heating in the downstairs bathroom
+Play soft piano in the dining room
+Make the library cozy for breakfast
+Set the nursery AC to 18 degrees
+Play chill music in the study
+Set the nursery speaker volume to 25 percent
+Turn on the heating in the master bedroom
+Open the hallway blinds halfway
+Get the living room ready for reading
+Set up the laundry room for reading
+Set the bedroom lights to 40 percent
+Dim the downstairs bathroom lights to 25 percent
+Make the home gym cozy for yoga
+Start the robot vacuum in the master bedroom
+Start the robot vacuum in the playroom
+Make the study cozy for a workout
+Check that the back door is locked and turn on the porch light
+Set the office speaker volume to 40 percent
+Turn on the heating in the hallway
+Set the hallway AC to 18 degrees
+Check that the garage door is locked and turn on the porch light
+Dim the sunroom lights to 20 percent
+Make the dining room lights warmer
+Turn on the fan in the guest room
+Turn the den lights off when the movie ends
+Turn on the humidifier in the kids' room
+Turn on the bathroom heater
+Dim the office lights to 20 percent
+Dim the home gym lights to 40 percent
+Lock the patio door
+Close the upstairs hallway curtains
+Make the basement cozy for breakfast
+Close the guest room curtains
+Pause the music in the dining room
+Turn on the security cameras outside
+Start the robot vacuum in the guest room
+Get the dining room ready for meditation
+Turn on the alarm for the night
+Set the home gym AC to 26 degrees
+Turn off the dehumidifier in the living room
+Switch the dining room lights to daylight
+Turn off the playroom lights
+Turn on the air purifier in the upstairs hallway
+Switch the library lights to cool white
+Get the study ready for dinner
+Set up the office for meditation
+Play podcast music in the master bedroom
+Play jazz music in the kids' room
+Set the kids' room lights to 70 percent
+Turn on the TV in the den
+Start the robot vacuum in the dining room
+Make the downstairs bathroom cozy for guests
+Set the den AC to 24 degrees
+Pause the music in the kitchen
+Set the thermostat to 21 degrees
+Turn on the front yard lights until midnight
+Play jazz music in the attic
+Close the kitchen curtains
+Turn off the dehumidifier in the kitchen
+Turn on the TV in the kids' room
+Close the library curtains
+Water the backyard for 20 minutes
+Start the washing machine on the quick cycle
+Make the dining room a little cooler
+Make the bedroom a little cooler
+Turn on the library lights
+Turn on the fan in the library
+Get the bathroom ready for a workout
+Set the den AC to 19 degrees
+Turn on the patio lights until midnight
+Set the living room AC to 19 degrees
+Make the guest room cozy for guests
+Get the sunroom ready for studying
+Make the laundry room cozy for a video call
+Turn off the dehumidifier in the sunroom
+Get the master bedroom ready for dinner
+Close the bathroom curtains
+Make the den cozy for cleaning
+Turn on the TV in the basement
+Play acoustic music in the kids' room
+Close the study curtains
+Switch the den lights to cool white
+Open the kitchen blinds
+Turn the music down in the den
+Turn on the air purifier in the laundry room
+Turn on the air purifier in the dining room
+Play jazz music in the master bedroom
+Make the kitchen a little cooler
+Make the laundry room lights a bit brighter
+Start the robot vacuum in the den
+Set up the living room for yoga
+Switch the downstairs bathroom lights to soft blue
+Turn the heated blanket to low
+Switch the AC to fan mode
+Make the library cozy for yoga
+Set the study lights to 30 percent
+Turn on the front garden lights until midnight
+Pause the music in the library
+Start the slow cooker on low
+Pause the music in the laundry room
+Turn on the air purifier in the den
+Set up the dining room for guests
+Close the nursery curtains
+Turn off the garden lights at eleven
+Set the living room lights to 100 percent
+Turn on the sprinklers in the front garden
+Set the living room fan to low speed
+Set the downstairs bathroom AC to 22 degrees
+Water the back garden for 10 minutes
+Turn off the sunroom lights
+Turn on the study lights
+Make the living room a little cooler
+Turn on the laundry room lights
+Get the bathroom ready for reading
+Turn on the sprinklers in the backyard
+Turn on the humidifier in the bedroom
+Turn off the dehumidifier in the basement
+Set the bedroom lights to 100 percent
+Set the attic lights to 40 percent
+Get the sunroom ready for a nap
+Set the nursery lights to 70 percent
+Dim the upstairs hallway lights to 30 percent
+Turn off the dehumidifier in the attic
+Set the nursery lights to 60 percent
+Set the playroom fan to low speed
+Set up the bedroom for reading
+Set the sunroom lights to 10 percent
+Preheat the oven to 220 degrees
+Start the robot vacuum in the home gym
+Turn off every light downstairs
+Set the oven timer for forty minutes
+Turn off the TV in the living room
+Set the guest room lights to 70 percent
+Turn on the heating in the attic
+Set the downstairs bathroom speaker volume to 30 percent
+Turn everything off in the downstairs bathroom
+Set the home gym speaker volume to 20 percent
+Switch the office lights to green
+Switch the hallway lights to motion mode
+Dim the hallway lights to 50 percent
+Open the hallway blinds
+Start the robot vacuum in the upstairs hallway
+Set up the laundry room for a video call
+Play classical music in the den
+Start the robot vacuum in the office
+Switch the AC to cool mode
+Set up the hallway for dinner
+Water the front garden for 20 minutes
+Make the hallway lights warmer
+Turn off the downstairs bathroom lights
+Set up the upstairs hallway for a video call
+Get the playroom ready for a movie
+Dim the bathroom lights to 30 percent
+Turn the music down in the basement
+Dim the bedroom lights to 20 percent
+Turn on the air purifier in the guest room
+Turn the music down in the downstairs bathroom
+Heat the bathroom floor before my shower
+Turn on the TV in the guest room
+Turn the music down in the kids' room
+Make the sunroom cozy for studying
+Close the master bedroom curtains
+Set the thermostat to 22 degrees
+Play jazz music in the home gym
+Make the library cozy for guests
+Switch off the TV in the kids room at nine
+Set up the downstairs bathroom for gaming
+Set the study AC to 25 degrees
+Turn on the kids' room lights
+Preheat the oven to 200 degrees
+Start the dryer for 30 minutes
+Turn on the patio heater
+Turn the music down in the guest room
+Pause the music in the living room
+Get the attic ready for dinner
+Dim the bathroom lights to 20 percent
+Open the upstairs hallway blinds halfway
+Turn on the fan in the bathroom
+Set the nursery AC to 26 degrees
+Set the den lights to 70 percent
+Turn everything off in the upstairs hallway
+Set the library fan to low speed
+Get the downstairs bathroom ready for homework
+Play piano music in the study
+Make the laundry room lights warmer
+Make the nursery lights a bit brighter
+Turn on the humidifier in the playroom
+Turn the music down in the hallway
+Turn off the library lights
+Set the home gym AC to 22 degrees
+Turn on the heating in the basement
+Dim the upstairs hallway lights to 40 percent
+Dim the dining room lights to 25 percent
+Set the living room lights to 90 percent
+Switch the kids' room lights to daylight
+Set the bedroom lights to 30 percent
+Turn on the humidifier in the bathroom
+Make the study cozy for homework
+Set the library lights to 60 percent
+Pause the music in the den
+Start the robot vacuum in the nursery
+Pause the music in the playroom
+Turn off the music everywhere
+Set the upstairs hallway lights to 20 percent
+Dim the home gym lights to 50 percent
+Dim the office lights to 50 percent
+Set the upstairs hallway fan to low speed
+Switch the attic lights to pink
+Dim the library lights to 25 percent
+Turn on the heating in the kids' room
+Turn on the garden fountain
+Dim the living room lights to 50 percent
+Open the sunroom blinds
+Switch the guest room lights to warm white
+Check that the side gate is locked and turn on the porch light
+Set the hallway speaker volume to 10 percent
+Get the hallway ready for a movie
+Turn on the heating in the kitchen
+Pause the music in the basement
+Set the sunroom speaker volume to 30 percent
+Make the attic lights warmer
+Switch the bedroom lights to candle light
+Get the laundry room ready for guests
+Set up the laundry room for studying
+Dim the kids' room lights to 50 percent
+Switch the downstairs bathroom lights to daylight
+Turn off the office lights
+Dim the nursery lights to 40 percent
+Set a gentle wake-up light in the bedroom for 6 o'clock
+Make the nursery cozy for studying
+Open the master bedroom blinds
+Switch the master bedroom lights to soft blue
+Set up the kitchen for homework
+Turn on the air purifier in the kids' room
+Make the kids' room a little cooler
+Start the washing machine on the wool cycle
+Switch the kitchen lights to amber
+Make the guest room cozy for gaming
+Get the guest room ready for cleaning
+Turn on the TV in the master bedroom
+Set the nursery AC to 23 degrees
+Dim the bathroom lights to 25 percent
+Switch the laundry room lights to candle light
+Turn off the home gym lights
+Turn on the humidifier in the nursery
+Turn off the dehumidifier in the den
+Make the upstairs hallway lights warmer
+Turn on the dining room lights
+Set a gentle wake-up light in the master bedroom for 6 o'clock
+Get the office ready for studying
+Turn on the fan in the bedroom
+Set the basement speaker volume to 25 percent
+Dim the laundry room lights to 20 percent
+Make the laundry room a little cooler
+Water the back garden for 20 minutes
+Set up the bedroom for cleaning
+Turn off the basement lights
+Dim the dining room lights to 50 percent
+Open the downstairs bathroom blinds
+Play pop music in the upstairs hallway
+Open the window shades in the sunroom
+Set the office fan to low speed
+Play rock music in the den
+Turn on the air purifier in the bathroom
+Set the den speaker volume to 50 percent
+Make the attic a little cooler
+Turn on the attic light
+Turn everything off in the kitchen
+Set the office lights to 40 percent
+Make the basement a little cooler
+Turn on the TV in the playroom
+Open the den blinds halfway
+Set the nursery AC to 20 degrees
+Turn on the humidifier in the master bedroom
+Open the dining room blinds halfway
+Turn everything off in the library
+Set a gentle wake-up light in the master bedroom for 8 o'clock
+Water the back garden for 5 minutes
+Make the home gym a little cooler
+Turn on the bathroom fan for twenty minutes
+Dim the playroom lights to 50 percent
+Make the bathroom a little cooler
+Set the nursery temperature to 22 degrees
+Turn off the Christmas lights
+Turn on the fan in the playroom
+Open the library blinds
+Turn on the shoe dryer
+Set the sunroom speaker volume to 40 percent
+Set up the den for homework
+Dim the nursery lights to 20 percent
+Close the bedroom curtains
+Set the playroom speaker volume to 30 percent
+Set the master bedroom AC to 27 degrees
+Set the thermostat to 19 degrees
+Make the home gym lights a bit brighter
+Get the living room ready for meditation
+Water the backyard for 15 minutes
+Make the guest room a little cooler
+Set the basement fan to low speed
+Play chill music in the upstairs hallway
+Close the laundry room curtains
+Pause the music in the hallway
+Play lo-fi music in the dining room
+Turn the music down in the master bedroom
+Play Arabic music in the dining room
+Turn on the downstairs bathroom lights
+Start the washing machine on the eco cycle
+Set the attic lights to 80 percent
+Set the sunroom fan to low speed
+Open the kids' room blinds
+Set the water heater to eco mode
+Switch the basement lights to pink
+Get the kitchen ready for a video call
+Turn everything off in the office
+Turn the music down in the playroom
+Close the playroom curtains
+Close the hallway curtains
+Set the attic lights to 25 percent
+Open the laundry room blinds halfway
+Play pop music in the playroom
+Set a gentle wake-up light in the master bedroom for 7 o'clock
+Turn on the humidifier in the kitchen
+Turn on the air purifier in the master bedroom
+Play classical music in the upstairs hallway
+Set the fridge to holiday mode
+Pause the music in the attic
+Start the coffee at seven tomorrow
+Turn on the master bedroom lights
+Dim the bedroom lights to 10 percent
+Set the home gym lights to 40 percent
+Set the playroom speaker volume to 20 percent
+Set the upstairs hallway speaker volume to 30 percent
+Set up the dining room for breakfast
+Water the vegetable patch for 5 minutes
+Turn on the fan in the attic
+Dim the study lights to 50 percent
+Turn everything off in the study
+Set the library speaker volume to 30 percent
+Turn on the night light in the kids room
+Switch the kids' room lights to green
+Set up the sunroom for meditation
+Turn on the air purifier in the nursery
+Set up the master bedroom for homework
+Turn off the dehumidifier in the study
+Turn on the outdoor string lights
+Turn on the kitchen extractor fan
+Turn on the humidifier in the downstairs bathroom
+Turn on the air purifier in the basement
+Get the guest room ready for meditation
+Turn off the dining room lights
+Set the master bedroom lights to 80 percent
+Make the kids' room lights warmer
+Make the living room lights a bit brighter
+Turn on the humidifier in the basement
+Make the downstairs bathroom lights warmer
+Set the kitchen AC to 26 degrees
+Switch the guest room lights to soft blue
+Set the den AC to 25 degrees
+Make the basement lights warmer
+Make the guest room ready for visitors
+Turn on the back garden lights until midnight
+Make the den cozy for meditation
+Start the robot vacuum in the bathroom
+Set a gentle wake-up light in the kids room for 8 o'clock
+Turn off the TV in the den
+Water the vegetable patch for 10 minutes
+Switch the downstairs bathroom lights to warm white
+Water the flower beds for 5 minutes
+Set the dining room lights to 100 percent
+Set up the basement for studying
+Open the study blinds halfway
+Open the guest room blinds
+Open the attic blinds halfway
+Play podcast music in the basement
+Open the balcony door shade
+Get the hallway ready for guests
+Make the master bedroom lights a bit brighter
+Make the kids' room lights a bit brighter
+Set the master bedroom fan to low speed
+Set the master bedroom lights to 60 percent
+Make the guest room lights warmer
+Close the dining room curtains
+Set the office lights to 80 percent
+Turn off the dehumidifier in the bathroom
+Turn off the dehumidifier in the laundry room
+Start the robot vacuum in the basement
+Turn everything off in the laundry room
+Get the home gym ready for a video call
+Set the bathroom AC to 20 degrees
+Turn the music down in the nursery
+Lock the front door
+Get the laundry room ready for breakfast
+Turn on the home gym lights
+Play rain sounds in the bedroom
+Turn off the iron in the laundry room
+Make the office cozy for meditation
+Turn off the dehumidifier in the playroom
+Dim the downstairs bathroom lights to 20 percent
+Turn off the laundry room lights
+Open the upstairs hallway blinds
+Get the basement ready for a video call
+Turn the music down in the home gym
+Turn on the fan in the office
+Turn off the dehumidifier in the master bedroom
+Set the nursery speaker volume to 60 percent
+Play lo-fi music in the bathroom
+Close the living room curtains
+Turn everything off in the playroom
+Set the nursery speaker volume to 10 percent
+Close the attic curtains
+Set the den fan to low speed
+Set the guest room speaker volume to 25 percent
+Close all the blinds on the sunny side
+Open the guest room blinds halfway
+Water the backyard for 5 minutes

@@ -1,0 +1,40 @@
+{
+  "user_id": "user_2",
+  "registered": true,
+  "created": "2026-12-25T02:38:23",
+  "preferences": [
+    {
+      "text": "My favourite playlist is Arabic Classics",
+      "time": "2026-12-25T02:38:23"
+    },
+    {
+      "text": "I like the AC at 25 degrees",
+      "time": "2026-12-25T02:38:23"
+    },
+    {
+      "text": "I like the bed light at 20% when I read",
+      "time": "2026-12-25T02:38:23"
+    }
+  ],
+  "examples": [
+    {
+      "command": "Make the living room cozy",
+      "actions": [
+        {
+          "device": "light.living_room_rgbww_lights",
+          "action": "set_brightness",
+          "value": 30
+        },
+        {
+          "device": "cover.living_room_window",
+          "action": "close"
+        }
+      ],
+      "advice": [
+        "only the living room lamp at 30% and close the living room blinds"
+      ],
+      "time": "2026-12-25T02:38:48"
+    }
+  ],
+  "declined_offers": []
+}

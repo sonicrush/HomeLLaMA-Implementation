@@ -1,0 +1,53 @@
+{
+  "name": "commands",
+  "n": 44,
+  "verdicts": {
+    "PASS": 42,
+    "PARTIAL": 1,
+    "FAIL": 1
+  },
+  "by_type": {
+    "direct": {
+      "PASS": 10
+    },
+    "multi": {
+      "PASS": 6
+    },
+    "numbers": {
+      "PASS": 6
+    },
+    "indirect": {
+      "PASS": 5,
+      "PARTIAL": 1,
+      "FAIL": 1
+    },
+    "exceptions": {
+      "PASS": 3
+    },
+    "status": {
+      "PASS": 4
+    },
+    "unsupported": {
+      "PASS": 3
+    },
+    "security": {
+      "PASS": 2
+    },
+    "casual": {
+      "PASS": 3
+    }
+  },
+  "speed": {
+    "median_total_s": 2.43,
+    "median_step1_s": 0.48,
+    "median_step3_s": 1.86,
+    "slowest_s": 6.18,
+    "step1_cache": "on (325 of 328 fixed tokens read once; at token 325 the fixed part alone has 'assistant<|end_header_id|>\\n\\n' where the full prompt has 'user<|end_header_id|>\\n\\n')",
+    "step3_cache": "on (1544 of 1547 fixed tokens read once; at token 1544 the fixed part alone has 'assistant<|end_header_id|>\\n\\n' where the full prompt has 'user<|end_header_id|>\\n\\n')"
+  },
+  "prompts": {
+    "step1": "44db73cfe86f",
+    "step3": "3138223b7ba8"
+  },
+  "date": "2026-12-25T02:37:35"
+}

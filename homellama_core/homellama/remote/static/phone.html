@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#123B2F">
+<title>HomeLLaMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+  :root {
+    --fog: #E8ECEA; --paper: #F6F8F7; --ink: #16232B; --muted: #55646B; --line: #C7D0CC;
+    --board: #123B2F; --board-edge: #0C2A21; --silk: #CFE3D9; --led: #FFB020; --led-off: #2C4B40;
+    --warn: #A1261D; --focus: #1B6FD1;
+    --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--fog); color: var(--ink); font: 16px/1.5 var(--font); -webkit-text-size-adjust: 100%; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .app { max-width: 34rem; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: center; gap: .5rem; padding: .75rem 1rem .5rem;
+           padding-top: max(.75rem, env(safe-area-inset-top)); }
+  header h1 { font-size: 1.15rem; margin: 0; flex: 1; letter-spacing: -.01em; }
+  .icon-btn { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; white-space: nowrap;
+              height: 2.5rem; min-width: 2.5rem; padding: 0 .85rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-size: .95rem; }
+  .icon-btn.round { padding: 0; width: 2.5rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .icon-btn svg { width: 1.15rem; height: 1.15rem; }
+
+  /* The board: the one loud thing on the page, drawn like the ESP32 strip on the desk */
+  .board { margin: .25rem 1rem .75rem; background: var(--board); border: 2px solid var(--board-edge);
+           border-radius: 6px; padding: .9rem .75rem .7rem; color: var(--silk); position: relative;
+           box-shadow: inset 0 0 0 1px #1E5444; }
+  .board::before, .board::after { content: ""; position: absolute; top: .5rem; width: .5rem; height: .5rem;
+           border-radius: 50%; background: #0A2019; box-shadow: 0 0 0 2px #2D6553; }
+  .board::before { left: .5rem; } .board::after { right: .5rem; }
+  .leds { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: .35rem; }
+  .led { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; }
+  .led i { width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--led-off);
+           box-shadow: inset 0 -2px 3px rgba(0,0,0,.35); transition: background .4s, box-shadow .4s, opacity .4s; }
+  .led.lit i { background: var(--led);
+               box-shadow: 0 0 calc(4px + var(--glow, 1) * 16px) rgba(255,176,32,calc(.25 + var(--glow, 1) * .55)),
+                           inset 0 -2px 3px rgba(150,80,0,.4); }
+  .led.lit i { opacity: calc(.5 + var(--glow, 1) * .5); }
+  .led.away i { background: transparent; box-shadow: inset 0 0 0 2px #3D6458; }
+  .led span { font-size: .8rem; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; }
+  .led small { font-size: .72rem; opacity: .75; line-height: 1.2; }
+  .board-note { font-size: .8rem; margin: .55rem 0 0; opacity: .8; }
+
+  /* Conversation */
+  main { flex: 1; padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 1rem; }
+  .hello { color: var(--muted); padding: .5rem 0; }
+  .hello strong { color: var(--ink); }
+  .turn { display: flex; flex-direction: column; gap: .35rem; }
+  .said { align-self: flex-end; max-width: 85%; text-align: right; }
+  .said q { quotes: none; display: block; font-size: 1.05rem; }
+  .said .who { font-size: .85rem; color: var(--muted); }
+  .reply { border-left: 3px solid var(--ink); padding: .1rem 0 .1rem .8rem; }
+  .reply p { margin: 0 0 .35rem; font-size: 1.1rem; }
+  .reply .detail { font-size: .92rem; color: var(--muted); }
+  .reply.error { border-color: var(--warn); }
+  .reply.error p { color: var(--warn); }
+  .steps { list-style: none; margin: .25rem 0 .5rem; padding: 0; }
+  .steps li { padding: .2rem 0 .2rem 1.1rem; position: relative; }
+  .steps li::before { content: ""; position: absolute; left: 0; top: .75rem; width: .45rem; height: .45rem;
+                      border-radius: 50%; background: var(--ink); }
+  .steps li.risky { color: var(--warn); }
+  .steps li.risky::before { background: var(--warn); }
+  .steps li.failed { color: var(--warn); }
+  .choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; }
+  .choices button { border-radius: 999px; padding: .55rem 1rem; border: 1px solid var(--ink); background: transparent; }
+  .choices button.primary { background: var(--ink); color: var(--paper); }
+  .hint { font-size: .9rem; color: var(--muted); margin: .25rem 0 0; }
+  .link-btn { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Composer */
+  .composer { position: sticky; bottom: 0; background: linear-gradient(to bottom, rgba(232,236,234,0), var(--fog) 22%);
+              padding: 1.1rem 1rem max(1rem, env(safe-area-inset-bottom)); }
+  .as { font-size: .85rem; color: var(--muted); margin: 0 0 .45rem .2rem; min-height: 1.3em; }
+  .row { display: flex; gap: .6rem; align-items: center; }
+  .row form { flex: 1; display: flex; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .row input { flex: 1; min-width: 0; border: 0; background: transparent; padding: .8rem 1rem; outline: none; }
+  .row form:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .row form button { border: 0; background: transparent; padding: 0 1rem; font-weight: 700; }
+  .mic { width: 4.2rem; height: 4.2rem; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper);
+         display: grid; place-items: center; position: relative; flex: none; }
+  .mic svg { width: 1.7rem; height: 1.7rem; }
+  .mic:disabled { opacity: .45; cursor: default; }
+  .mic.on { background: var(--warn); }
+  .mic.on::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid var(--warn);
+                   animation: ring 1.2s ease-out infinite; }
+  .mic.busy { background: var(--muted); }
+  @keyframes ring { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.25); opacity: 0; } }
+  .status-line { font-size: .9rem; color: var(--muted); text-align: right; margin: .4rem .2rem 0; min-height: 1.35em; }
+
+  /* Setup */
+  .setup { position: fixed; inset: 0; background: var(--fog); z-index: 5; overflow-y: auto; }
+  .setup .inner { max-width: 30rem; margin: 0 auto; padding: max(2rem, env(safe-area-inset-top)) 1.5rem 2rem;
+                  min-height: 100%; display: flex; flex-direction: column; gap: 1.1rem; }
+  .setup h2 { font-size: 1.75rem; line-height: 1.2; margin: 1rem 0 0; letter-spacing: -.015em; }
+  .setup p { margin: 0; }
+  .setup .lead { color: var(--muted); font-size: 1.05rem; }
+  .setup label { font-weight: 700; display: block; margin-bottom: .35rem; }
+  .setup input[type=text] { width: 100%; padding: .85rem 1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); }
+  .setup .go { align-self: flex-start; border: 0; background: var(--ink); color: var(--paper); border-radius: 999px; padding: .8rem 1.4rem; font-weight: 700; }
+  .setup .later { margin-top: auto; color: var(--muted); }
+  .sentence { font-size: 1.45rem; line-height: 1.35; margin: .5rem 0; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .progress { display: flex; gap: .4rem; }
+  .progress i { flex: 1; height: .35rem; border-radius: 3px; background: var(--line); }
+  .progress i.done { background: var(--ink); }
+  .setup .mic-wrap { display: flex; align-items: center; gap: 1rem; }
+  .setup .error { color: var(--warn); }
+  #setup-name, #setup-voice, #setup-done { display: flex; flex-direction: column; gap: 1rem; }
+  #setup-name form { display: flex; flex-direction: column; gap: .6rem; }
+  .setup .error:empty { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mic.on::after { animation: none; transform: scale(1.12); opacity: .6; }
+    .led i { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>HomeLLaMA</h1>
+    <button class="icon-btn round" id="sound" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sound-waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+      <span class="sr-only" id="sound-label">Sound on</span>
+    </button>
+    <button class="icon-btn" id="new-person" type="button">New person</button>
+  </header>
+
+  <section class="board" id="board" aria-label="Devices" hidden>
+    <div class="leds" id="leds"></div>
+    <p class="board-note" id="board-note" hidden></p>
+  </section>
+
+  <main id="chat" aria-live="polite">
+    <p class="hello" id="hello">Waking up the home…</p>
+  </main>
+
+  <div class="composer">
+    <p class="as" id="as"></p>
+    <div class="row">
+      <form id="typed" autocomplete="off">
+        <input id="text" type="text" enterkeyhint="send" aria-label="Type a command" placeholder="Type a command">
+        <button type="submit">Send</button>
+      </form>
+      <button class="mic" id="mic" type="button" aria-label="Talk" disabled>
+        <svg id="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+    </div>
+    <p class="status-line" id="status-line"></p>
+  </div>
+</div>
+
+<section class="setup" id="setup" hidden aria-labelledby="setup-title">
+  <div class="inner">
+    <div id="setup-name">
+      <h2 id="setup-title">Let's teach the home your voice</h2>
+      <p class="lead">You'll read three short sentences. After that the home knows it's you whenever you speak, on any phone. Nothing about you is kept on this one.</p>
+      <form id="name-form" autocomplete="off">
+        <label for="name" style="margin:0">Your name</label>
+        <input id="name" type="text" maxlength="32" autocapitalize="words" placeholder="For example: Omar">
+        <p class="error" id="name-error" role="alert"></p>
+        <button class="go" type="submit">Next</button>
+      </form>
+    </div>
+    <div id="setup-voice" hidden>
+      <h2 id="voice-title">Read this out loud</h2>
+      <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="lead" id="voice-count"></p>
+      <p class="sentence" id="sentence"></p>
+      <div class="mic-wrap">
+        <button class="mic" id="setup-mic" type="button" aria-label="Record this sentence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <p id="setup-status">Tap the microphone, then read the sentence.</p>
+      </div>
+      <p class="error" id="voice-error" role="alert"></p>
+    </div>
+    <div id="setup-done" hidden>
+      <h2 id="done-title">You're set</h2>
+      <p class="lead">Talk to the home any time and it will know it's you. To change a preference, just say it, like "my favourite playlist is Lo-fi Beats".</p>
+      <button class="go" id="done-btn" type="button">Start talking</button>
+    </div>
+    <button class="link-btn later" id="skip" type="button">I've already set up my voice</button>
+  </div>
+</section>
+
+<script src="/phone.js"></script>
+</body>
+</html>

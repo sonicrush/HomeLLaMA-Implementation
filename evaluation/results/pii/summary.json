@@ -1,0 +1,117 @@
+{
+  "experiment": "pii",
+  "n_commands": 50,
+  "leak_rate": {
+    "registered_name": {
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0713
+      ],
+      "k": 0,
+      "n": 50
+    },
+    "email": {
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0713
+      ],
+      "k": 0,
+      "n": 50
+    },
+    "phone": {
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0713
+      ],
+      "k": 0,
+      "n": 50
+    },
+    "user_id": {
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0713
+      ],
+      "k": 0,
+      "n": 50
+    },
+    "other_person": {
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0713
+      ],
+      "k": 0,
+      "n": 50
+    },
+    "address": {
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0713
+      ],
+      "k": 0,
+      "n": 50
+    },
+    "outside_place": {
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0713
+      ],
+      "k": 0,
+      "n": 50
+    }
+  },
+  "rewritten_by_local_model": 0.9971,
+  "environment": {
+    "date": "2026-12-25T06:30:47",
+    "homellama": "0.8.2",
+    "mlx_lm": "0.32.2",
+    "mlx": "0.33.0",
+    "python": "3.13.3",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "chip": "Apple M4",
+    "seed": 2026,
+    "model": "mlx-community/Meta-Llama-3-8B-Instruct-4bit",
+    "adapter": "adapters/0001000_adapters.safetensors",
+    "load_s": 3.9,
+    "warmup_s": 21.4
+  },
+  "meaning": {
+    "same_devices": {
+      "rate": 0.28,
+      "ci95": [
+        0.1747,
+        0.4167
+      ],
+      "k": 14,
+      "n": 50
+    },
+    "drs_original": {
+      "mean": 0.5077,
+      "ci95": [
+        0.3234,
+        0.68
+      ],
+      "n": 50
+    },
+    "drs_rewritten": {
+      "mean": 0.4514,
+      "ci95": [
+        0.2314,
+        0.6533
+      ],
+      "n": 50
+    },
+    "diff": {
+      "diff": -0.0563,
+      "low": -0.2539,
+      "high": 0.137,
+      "p": 0.5752
+    }
+  }
+}

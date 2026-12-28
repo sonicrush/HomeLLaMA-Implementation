@@ -1,0 +1,18 @@
+{
+  "note": "Real model answers from the Mac (dry_v6 and users_v5, 2026-12-24), recorded with the prompts below.",
+  "prompts": {
+    "step1": "44db73cfe86f",
+    "step3": "3138223b7ba8"
+  },
+  "runs": {
+    "dry": {
+      "file": "assistant_dry_v6.jsonl",
+      "cases": "commands"
+    },
+    "users": {
+      "file": "assistant_users_v5.jsonl",
+      "cases": "users"
+    }
+  },
+  "changed_since_recording": {}
+}

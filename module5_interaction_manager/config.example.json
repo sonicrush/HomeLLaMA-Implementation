@@ -1,0 +1,12 @@
+{
+  "_comment": "Example configuration for Module 5. Load with InteractionManagerConfig.from_json('config.json') and pass to InteractionManager(config=...). Missing keys keep their defaults (see interaction_manager/config.py).",
+
+  "records_path": "interaction_data/interaction_records.jsonl",
+  "save_records": true,
+  "save_failed_executions": true,
+  "prevent_duplicate_execution": true,
+  "duplicate_window_seconds": 30.0,
+  "cloud_denied_policy": "explain",
+  "max_revisions": 20,
+  "store_state_history_in_records": true
+}

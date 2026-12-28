@@ -1,0 +1,17 @@
+{
+  "user_id": "user_1",
+  "registered": true,
+  "created": "2026-12-25T02:38:23",
+  "preferences": [
+    {
+      "text": "I like the AC at 22 degrees",
+      "time": "2026-12-25T02:38:23"
+    },
+    {
+      "text": "My favourite playlist is Jazz Classics",
+      "time": "2026-12-25T02:38:38"
+    }
+  ],
+  "examples": [],
+  "declined_offers": []
+}

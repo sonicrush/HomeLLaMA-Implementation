@@ -1,0 +1,22 @@
+# HomeLLaMA Module 1 -- Python dependencies
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# Notes:
+# * speechbrain pulls in torch + torchaudio automatically. On machines without
+#   a GPU, install the CPU-only torch wheels first to save ~2 GB:
+#     pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+#   then run this file. See README section "Installation" for details.
+# * sounddevice is only needed for the microphone demo, not for WAV/file
+#   processing. It needs the PortAudio system library (see README).
+
+numpy>=1.22
+sherpa-onnx>=1.10.6
+soundfile>=0.12
+speechbrain>=1.0
+sounddevice>=0.4.6
+
+# tests / development
+pytest>=7.0
+huggingface_hub>=0.23      # used by scripts/download_models.py

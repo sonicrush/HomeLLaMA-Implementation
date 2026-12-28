@@ -1,0 +1,278 @@
+{
+  "experiment": "sensitivity",
+  "n": 200,
+  "runs": [
+    {
+      "kind": "temperature",
+      "temperature": 0.0,
+      "seed": 1,
+      "drs": {
+        "mean": 0.4398,
+        "ci95": [
+          0.3518,
+          0.5275
+        ],
+        "n": 200
+      },
+      "f1": 0.6539,
+      "exact": 0.19
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.1,
+      "seed": 1,
+      "drs": {
+        "mean": 0.4651,
+        "ci95": [
+          0.3806,
+          0.5489
+        ],
+        "n": 200
+      },
+      "f1": 0.6654,
+      "exact": 0.205
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.1,
+      "seed": 2,
+      "drs": {
+        "mean": 0.4243,
+        "ci95": [
+          0.335,
+          0.5134
+        ],
+        "n": 200
+      },
+      "f1": 0.6494,
+      "exact": 0.185
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.1,
+      "seed": 3,
+      "drs": {
+        "mean": 0.4467,
+        "ci95": [
+          0.3585,
+          0.5334
+        ],
+        "n": 200
+      },
+      "f1": 0.6532,
+      "exact": 0.195
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.4,
+      "seed": 1,
+      "drs": {
+        "mean": 0.3785,
+        "ci95": [
+          0.2857,
+          0.4688
+        ],
+        "n": 200
+      },
+      "f1": 0.6174,
+      "exact": 0.16
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.4,
+      "seed": 2,
+      "drs": {
+        "mean": 0.3703,
+        "ci95": [
+          0.2795,
+          0.4612
+        ],
+        "n": 200
+      },
+      "f1": 0.6127,
+      "exact": 0.165
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.4,
+      "seed": 3,
+      "drs": {
+        "mean": 0.3828,
+        "ci95": [
+          0.2898,
+          0.4758
+        ],
+        "n": 200
+      },
+      "f1": 0.6201,
+      "exact": 0.18
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.7,
+      "seed": 1,
+      "drs": {
+        "mean": 0.3441,
+        "ci95": [
+          0.2503,
+          0.436
+        ],
+        "n": 200
+      },
+      "f1": 0.5943,
+      "exact": 0.15
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.7,
+      "seed": 2,
+      "drs": {
+        "mean": 0.3063,
+        "ci95": [
+          0.205,
+          0.4053
+        ],
+        "n": 200
+      },
+      "f1": 0.5778,
+      "exact": 0.145
+    },
+    {
+      "kind": "temperature",
+      "temperature": 0.7,
+      "seed": 3,
+      "drs": {
+        "mean": 0.3981,
+        "ci95": [
+          0.3069,
+          0.4862
+        ],
+        "n": 200
+      },
+      "f1": 0.6186,
+      "exact": 0.19
+    }
+  ],
+  "temperature": {
+    "0.0": {
+      "drs_mean": 0.4398,
+      "drs_sd_over_seeds": 0.0,
+      "runs": 1
+    },
+    "0.1": {
+      "drs_mean": 0.4454,
+      "drs_sd_over_seeds": 0.0204,
+      "runs": 3
+    },
+    "0.4": {
+      "drs_mean": 0.3772,
+      "drs_sd_over_seeds": 0.0063,
+      "runs": 3
+    },
+    "0.7": {
+      "drs_mean": 0.3495,
+      "drs_sd_over_seeds": 0.0461,
+      "runs": 3
+    }
+  },
+  "checkpoints": [
+    {
+      "iteration": 0,
+      "drs": {
+        "mean": -0.1963,
+        "ci95": [
+          -0.2825,
+          -0.1101
+        ],
+        "n": 200
+      },
+      "f1": 0.4254
+    },
+    {
+      "iteration": 100,
+      "drs": {
+        "mean": 0.2642,
+        "ci95": [
+          0.167,
+          0.3573
+        ],
+        "n": 200
+      },
+      "f1": 0.5503
+    },
+    {
+      "iteration": 200,
+      "drs": {
+        "mean": 0.2911,
+        "ci95": [
+          0.1984,
+          0.3831
+        ],
+        "n": 200
+      },
+      "f1": 0.5972
+    },
+    {
+      "iteration": 400,
+      "drs": {
+        "mean": 0.395,
+        "ci95": [
+          0.2998,
+          0.4868
+        ],
+        "n": 200
+      },
+      "f1": 0.6313
+    },
+    {
+      "iteration": 600,
+      "drs": {
+        "mean": 0.2558,
+        "ci95": [
+          0.1614,
+          0.3467
+        ],
+        "n": 200
+      },
+      "f1": 0.5656
+    },
+    {
+      "iteration": 800,
+      "drs": {
+        "mean": 0.4448,
+        "ci95": [
+          0.3541,
+          0.5312
+        ],
+        "n": 200
+      },
+      "f1": 0.6399
+    },
+    {
+      "iteration": 1000,
+      "drs": {
+        "mean": 0.4398,
+        "ci95": [
+          0.3518,
+          0.5275
+        ],
+        "n": 200
+      },
+      "f1": 0.6539
+    }
+  ],
+  "environment": {
+    "date": "2026-12-25T02:32:23",
+    "homellama": "0.8.2",
+    "mlx_lm": "0.32.2",
+    "mlx": "0.33.0",
+    "python": "3.13.3",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "chip": "Apple M4",
+    "seed": 2026,
+    "model": "mlx-community/Meta-Llama-3-8B-Instruct-4bit",
+    "adapter": "adapters/0001000_adapters.safetensors",
+    "load_s": 3.9,
+    "warmup_s": 21.4
+  }
+}
